@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECE 3223 — Chapters 6 & 7 Study Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#08090d;--bg2:#0f1118;--bg3:#161b26;--bg4:#1e2535;--bg5:#252d42;
+  --accent:#5b8df6;--accent2:#8b5cf6;--green:#34d399;--amber:#fbbf24;--red:#f87171;--pink:#f472b6;
+  --text:#e2e8f0;--text2:#94a3b8;--text3:#4b5563;
+  --mono:'IBM Plex Mono',monospace;--head:'Syne',sans-serif;--body:'Inter',sans-serif;
+  --r:8px;--r2:14px;--r3:20px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6}
+
+/* SIDEBAR + LAYOUT */
+.layout{display:flex;min-height:100vh}
+.sidebar{width:240px;flex-shrink:0;background:var(--bg2);border-right:1px solid #ffffff08;position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:100;padding:20px 0}
+.sidebar-logo{font-family:var(--head);font-size:13px;font-weight:800;color:var(--text);padding:0 20px 16px;border-bottom:1px solid #ffffff08;margin-bottom:12px;letter-spacing:.05em}
+.sidebar-logo span{color:var(--accent)}
+.nav-unit{margin-bottom:4px}
+.nav-unit-label{font-family:var(--mono);font-size:9px;color:var(--text3);padding:6px 20px 4px;letter-spacing:.1em;text-transform:uppercase}
+.nav-link{display:block;font-size:12px;padding:7px 20px;color:var(--text2);cursor:pointer;transition:all .15s;border-left:2px solid transparent}
+.nav-link:hover{color:var(--text);background:#ffffff05}
+.nav-link.active{color:var(--accent);border-left-color:var(--accent);background:#5b8df610}
+.nav-link .sub{font-size:10px;color:var(--text3);display:block;margin-top:1px}
+
+.main{margin-left:240px;flex:1;padding:32px 40px 80px;max-width:1000px}
+
+/* PROGRESS BAR */
+.progress-bar{position:fixed;top:0;left:240px;right:0;height:2px;background:var(--bg3);z-index:200}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+
+/* SECTION */
+.section{display:none;animation:fadeIn .2s ease}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* UNIT HEADER */
+.unit-header{margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid #ffffff08}
+.unit-number{font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:.1em;margin-bottom:8px}
+.unit-title{font-family:var(--head);font-size:28px;font-weight:800;color:var(--text);margin-bottom:8px;line-height:1.2}
+.unit-desc{font-size:14px;color:var(--text2);line-height:1.7;max-width:600px}
+.unit-tags{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap}
+
+/* CARDS */
+.card{background:var(--bg2);border:1px solid #ffffff08;border-radius:var(--r2);padding:20px 22px;margin-bottom:16px}
+.card.accent-blue{border-top:2px solid var(--accent)}
+.card.accent-green{border-top:2px solid var(--green)}
+.card.accent-amber{border-top:2px solid var(--amber)}
+.card.accent-red{border-top:2px solid var(--red)}
+.card.accent-purple{border-top:2px solid var(--accent2)}
+.card-title{font-family:var(--head);font-size:14px;font-weight:700;color:var(--text);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.card-body{font-size:13px;color:var(--text2);line-height:1.75}
+.card-body p{margin-bottom:8px}
+.card-body ul,
+.card-body ol{padding-left:18px;margin-bottom:8px}
+.card-body li{margin-bottom:5px}
+.card-body strong{color:var(--text);font-weight:500}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+
+/* CODE */
+pre{font-family:var(--mono);font-size:11.5px;background:var(--bg3);border:1px solid #ffffff08;border-radius:var(--r);padding:14px 16px;margin:10px 0;overflow-x:auto;line-height:1.9;color:#c8d3e8}
+code{font-family:var(--mono);font-size:11px;background:var(--bg4);padding:1px 5px;border-radius:4px;color:var(--accent)}
+.kw{color:#7da3f5}.fn{color:#34d399}.cm{color:#3d4d6b;font-style:italic}.str{color:#fbbf24}.num{color:#f87171}.type{color:#c084fc}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;font-family:var(--mono);font-size:10px;padding:3px 9px;border-radius:20px;margin:2px 3px}
+.b-blue{background:rgba(91,141,246,.15);color:var(--accent);border:1px solid rgba(91,141,246,.3)}
+.b-green{background:rgba(52,211,153,.15);color:var(--green);border:1px solid rgba(52,211,153,.3)}
+.b-amber{background:rgba(251,191,36,.15);color:var(--amber);border:1px solid rgba(251,191,36,.3)}
+.b-red{background:rgba(248,113,113,.15);color:var(--red);border:1px solid rgba(248,113,113,.3)}
+.b-purple{background:rgba(139,92,246,.15);color:var(--accent2);border:1px solid rgba(139,92,246,.3)}
+.b-pink{background:rgba(244,114,182,.15);color:var(--pink);border:1px solid rgba(244,114,182,.3)}
+
+/* TABLE */
+.tbl{width:100%;font-size:12px;border-collapse:collapse;margin-top:10px}
+.tbl th{font-size:10px;font-weight:600;color:var(--text2);text-align:left;padding:8px 12px;background:var(--bg3);border-bottom:1px solid #ffffff08;font-family:var(--mono);letter-spacing:.05em;text-transform:uppercase}
+.tbl td{padding:8px 12px;color:var(--text2);border-bottom:1px solid #ffffff06;line-height:1.5;font-size:12.5px}
+.tbl td:first-child{font-family:var(--mono);font-size:11px;color:var(--accent)}
+.tbl tr:hover td{background:#ffffff03}
+
+/* CALLOUT */
+.callout{border-radius:var(--r);padding:12px 16px;margin:12px 0;font-size:13px;line-height:1.65}
+.callout-warn{background:rgba(251,191,36,.08);border-left:3px solid var(--amber);color:var(--text2)}
+.callout-tip{background:rgba(52,211,153,.08);border-left:3px solid var(--green);color:var(--text2)}
+.callout-danger{background:rgba(248,113,113,.08);border-left:3px solid var(--red);color:var(--text2)}
+.callout-info{background:rgba(91,141,246,.08);border-left:3px solid var(--accent);color:var(--text2)}
+.callout strong{color:var(--text);display:block;margin-bottom:4px}
+
+/* SECTION DIVIDER */
+.sec-label{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;margin:24px 0 14px;display:flex;align-items:center;gap:10px}
+.sec-label::after{content:'';flex:1;height:1px;background:#ffffff08}
+
+/* QUESTIONS */
+.q-section-title{font-family:var(--head);font-size:18px;font-weight:700;color:var(--text);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.q-section-title .q-count{font-family:var(--mono);font-size:11px;color:var(--text3);font-weight:400}
+.qblock{background:var(--bg2);border:1px solid #ffffff08;border-radius:var(--r2);padding:20px 22px;margin-bottom:14px;transition:border-color .2s}
+.qblock.answered{border-color:#ffffff12}
+.q-meta{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.q-num{font-family:var(--mono);font-size:10px;color:var(--text3)}
+.q-diff{font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:10px}
+.q-diff.easy{background:rgba(52,211,153,.12);color:var(--green)}
+.q-diff.med{background:rgba(251,191,36,.12);color:var(--amber)}
+.q-diff.hard{background:rgba(248,113,113,.12);color:var(--red)}
+.q-text{font-size:13.5px;color:var(--text);margin-bottom:14px;line-height:1.65;font-weight:500}
+.choices{display:flex;flex-direction:column;gap:7px}
+.choice{display:flex;align-items:flex-start;gap:12px;padding:10px 14px;border-radius:var(--r);border:1px solid #ffffff0a;cursor:pointer;transition:all .18s;background:var(--bg3);font-size:13px;color:var(--text2);user-select:none}
+.choice:hover{border-color:rgba(91,141,246,.4);color:var(--text);background:rgba(91,141,246,.05)}
+.choice.selected{border-color:var(--accent);background:rgba(91,141,246,.08);color:var(--text)}
+.choice.correct{border-color:var(--green)!important;background:rgba(52,211,153,.1)!important;color:var(--green)!important}
+.choice.wrong{border-color:var(--red)!important;background:rgba(248,113,113,.06)!important;color:var(--red)!important}
+.choice-key{font-family:var(--mono);font-size:11px;font-weight:600;min-width:20px;color:var(--text3);flex-shrink:0;padding-top:1px}
+.choice.correct .choice-key{color:var(--green)}
+.choice.wrong .choice-key{color:var(--red)}
+.choice code{font-family:var(--mono);font-size:11px;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px}
+.q-actions{display:flex;align-items:center;gap:10px;margin-top:12px}
+.check-btn{font-family:var(--mono);font-size:11px;padding:8px 20px;background:var(--accent);color:#fff;border:none;border-radius:6px;cursor:pointer;transition:all .15s;letter-spacing:.02em}
+.check-btn:hover{background:#4a7de8}
+.check-btn:disabled{opacity:.35;cursor:default}
+.explain{margin-top:12px;font-size:12.5px;line-height:1.7;color:var(--text2);background:var(--bg3);border-radius:var(--r);padding:13px 16px;border-left:3px solid var(--green);display:none}
+.explain.show{display:block}
+.explain strong{color:var(--green)}
+
+/* SCORE TRACKER */
+.score-card{background:var(--bg2);border:1px solid #ffffff08;border-radius:var(--r2);padding:16px 20px;margin-bottom:20px;display:flex;align-items:center;gap:16px}
+.score-num{font-family:var(--head);font-size:28px;font-weight:800;color:var(--accent)}
+.score-label{font-size:12px;color:var(--text2)}
+.score-track{flex:1;height:6px;background:var(--bg4);border-radius:3px;overflow:hidden}
+.score-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;transition:width .4s}
+
+/* MOBILE */
+@media(max-width:768px){
+  .sidebar{width:200px}
+  .main{margin-left:200px;padding:20px 16px 60px}
+  .grid2,.grid3{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .sidebar{transform:translateX(-100%);transition:transform .25s}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0;padding:16px 14px 60px}
+  .hamburger{display:block!important}
+}
+.hamburger{display:none;position:fixed;top:12px;left:12px;z-index:300;background:var(--bg2);border:1px solid #ffffff15;border-radius:6px;padding:7px;cursor:pointer;color:var(--text)}
+
+/* HR */
+hr{border:none;border-top:1px solid #ffffff08;margin:18px 0}
+
+/* NOTE BOX */
+.note-box{background:var(--bg3);border-radius:var(--r);padding:14px 16px;margin:10px 0;font-size:12.5px;color:var(--text2);line-height:1.7}
+</style>
+</head>
+<body>
+
+<button class="hamburger" onclick="toggleSidebar()">☰</button>
+<div class="progress-bar"><div class="progress-fill" id="pbar" style="width:0%"></div></div>
+
+<div class="layout">
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">ECE <span>3223</span><br>Ch 6 &amp; 7 Notes</div>
+
+  <div class="nav-unit">
+    <div class="nav-unit-label">Chapter 6</div>
+    <div class="nav-link active" onclick="show('u1')">Unit 1 · Digital I/O<span class="sub">DigitalIn/Out, Interrupts</span></div>
+    <div class="nav-link" onclick="show('u2')">Unit 2 · Functions<span class="sub">Prototypes, return, reuse</span></div>
+    <div class="nav-link" onclick="show('u3')">Unit 3 · Modular Code<span class="sub">#include, extern, guards</span></div>
+  </div>
+
+  <div class="nav-unit" style="margin-top:8px">
+    <div class="nav-unit-label">Chapter 7</div>
+    <div class="nav-link" onclick="show('u4')">Unit 4 · SPI<span class="sub">Master/slave, modes</span></div>
+    <div class="nav-link" onclick="show('u5')">Unit 5 · I²C<span class="sub">Bus, addressing, ACK</span></div>
+    <div class="nav-link" onclick="show('u6')">Unit 6 · UART &amp; Timers<span class="sub">Async serial, Ticker</span></div>
+  </div>
+
+  <div class="nav-unit" style="margin-top:8px">
+    <div class="nav-unit-label">Practice</div>
+    <div class="nav-link" onclick="show('quiz')">All Questions (30)<span class="sub">Mixed exam practice</span></div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- ======== UNIT 1 ======== -->
+<div class="section active" id="u1">
+  <div class="unit-header">
+    <div class="unit-number">UNIT 1 · CHAPTER 6</div>
+    <div class="unit-title">Digital I/O &amp;<br>Interrupts</div>
+    <div class="unit-desc">Declaring pin objects, setting pull resistors, reading switch state, writing LED outputs, and responding to pin changes with interrupt callbacks.</div>
+    <div class="unit-tags">
+      <span class="badge b-blue">DigitalIn</span>
+      <span class="badge b-blue">DigitalOut</span>
+      <span class="badge b-purple">InterruptIn</span>
+      <span class="badge b-amber">PullUp / PullDown</span>
+      <span class="badge b-green">.fall() / .rise()</span>
+    </div>
+  </div>
+
+  <div class="sec-label">Object Declarations</div>
+
+  <div class="grid2">
+    <div class="card accent-blue">
+      <div class="card-title">DigitalOut — driving outputs</div>
+      <div class="card-body">
+        <p>Use for anything you <strong>control</strong>: LEDs, relays, buzzers.</p>
+        <pre><span class="type">DigitalOut</span> redLED(p20);
+<span class="type">DigitalOut</span> greenLED(p21);
+redLED = <span class="num">1</span>;   <span class="cm">// turn on</span>
+redLED = <span class="num">0</span>;   <span class="cm">// turn off</span>
+redLED.<span class="fn">write</span>(<span class="num">1</span>); <span class="cm">// equivalent</span></pre>
+        <p>Constructor syntax: <code>TypeName objectName(pin);</code></p>
+      </div>
+    </div>
+    <div class="card accent-green">
+      <div class="card-title">DigitalIn — reading inputs</div>
+      <div class="card-body">
+        <p>Use for anything you <strong>read</strong>: buttons, switches, logic signals.</p>
+        <pre><span class="type">DigitalIn</span> redSw(p18);
+<span class="kw">int</span> val = redSw.<span class="fn">read</span>();
+<span class="cm">// or shorthand:</span>
+<span class="kw">if</span> (redSw == <span class="num">1</span>) { ... }
+<span class="kw">if</span> (redSw == <span class="num">0</span>) { ... }</pre>
+        <p>Returns 0 or 1 — never floating if pull resistor is set correctly.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">Pull Resistors</div>
+
+  <div class="card">
+    <div class="card-title">Why pull resistors matter</div>
+    <div class="card-body">
+      <p>A pin connected to a switch has <strong>two possible connections</strong>: the switch wire (active) and nothing (floating). When the switch is open, the pin is floating — it picks up noise and reads random values. A pull resistor holds the line at a known voltage when the switch is open.</p>
+
+      <div class="grid2" style="margin:12px 0">
+        <div class="note-box">
+          <strong style="color:var(--accent)">PullUp</strong><br>
+          Connects pin to VCC through a resistor. When switch is <strong>open</strong> → pin reads <span style="color:var(--green)">1</span>. When switch <strong>closes to GND</strong> → pin reads <span style="color:var(--red)">0</span>.<br><br>
+          <span style="color:var(--amber)">Most common in mbed circuits.</span>
+        </div>
+        <div class="note-box">
+          <strong style="color:var(--accent)">PullDown</strong><br>
+          Connects pin to GND through a resistor. When switch is <strong>open</strong> → pin reads <span style="color:var(--red)">0</span>. When switch <strong>closes to VCC</strong> → pin reads <span style="color:var(--green)">1</span>.
+        </div>
+      </div>
+
+      <pre>redSw.<span class="fn">mode</span>(PullUp);    <span class="cm">// switch connects pin to GND (common)</span>
+greenSw.<span class="fn">mode</span>(PullDown); <span class="cm">// switch connects pin to VCC</span>
+myPin.<span class="fn">mode</span>(PullNone);   <span class="cm">// disable pull (external resistor)</span></pre>
+
+      <div class="callout callout-warn">
+        <strong>⚠ Exam trap — logic inversion!</strong>
+        With PullUp: pressing the switch = reading 0. The LED "on when pressed" condition is <code>if (sw == 0)</code> not <code>if (sw == 1)</code>. Always trace the circuit to determine which direction.
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">Controlling LEDs from Switch State</div>
+
+  <div class="card">
+    <div class="card-title">Switch-to-LED logic patterns</div>
+    <div class="card-body">
+      <p>With a <strong>PullUp</strong> (switch goes to GND when pressed):</p>
+      <pre><span class="cm">// Turn LED ON when switch is PRESSED:</span>
+<span class="kw">if</span> (sw == <span class="num">0</span>) LED = <span class="num">1</span>; <span class="kw">else</span> LED = <span class="num">0</span>;
+<span class="cm">// or equivalently:</span>
+LED = !sw;   <span class="cm">// NOT the switch value</span>
+
+<span class="cm">// Turn LED ON when switch is RELEASED:</span>
+<span class="kw">if</span> (sw == <span class="num">1</span>) LED = <span class="num">1</span>; <span class="kw">else</span> LED = <span class="num">0</span>;
+<span class="cm">// or equivalently:</span>
+LED = sw;</pre>
+      <p>With a <strong>PullDown</strong> (switch goes to VCC when pressed), the logic flips — pressed = 1.</p>
+    </div>
+  </div>
+
+  <div class="sec-label">InterruptIn — Event-Driven I/O</div>
+
+  <div class="card accent-purple">
+    <div class="card-title">InterruptIn vs DigitalIn</div>
+    <div class="card-body">
+      <p><code>DigitalIn</code> requires <strong>polling</strong> — you check it in a loop. <code>InterruptIn</code> automatically calls a function the moment the pin changes — no polling needed, instant response.</p>
+      <pre><span class="type">InterruptIn</span> swA(p29);
+
+<span class="cm">// .fall() = pin goes HIGH→LOW (press with PullUp)</span>
+swA.<span class="fn">fall</span>(&amp;myISR);
+
+<span class="cm">// .rise() = pin goes LOW→HIGH (release with PullUp)</span>
+swA.<span class="fn">rise</span>(&amp;myISR);
+
+<span class="kw">void</span> <span class="fn">myISR</span>() {
+  <span class="cm">// KEEP SHORT: no wait(), no printf(), no heavy work</span>
+  <span class="cm">// Set a flag, toggle a variable, increment a counter</span>
+  flag = <span class="num">1</span>;
+}</pre>
+
+      <div class="callout callout-danger">
+        <strong>🚫 Never do inside an ISR:</strong>
+        <code>wait()</code>, <code>printf()</code>, long loops, blocking operations, or any function that waits for hardware. ISRs must complete in microseconds.
+      </div>
+
+      <p style="margin-top:10px"><strong>Writing the ISR function:</strong></p>
+      <pre><span class="cm">// Correct signature: void, no parameters, no return</span>
+<span class="kw">void</span> <span class="fn">swAInterrupt</span>() {
+  <span class="fn">displayWrite</span>(<span class="str">'A'</span>);  <span class="cm">// can call other functions</span>
+}</pre>
+    </div>
+  </div>
+
+  <div class="sec-label">Unit 1 Practice Questions</div>
+
+  <div id="u1-qs"></div>
+</div>
+
+<!-- ======== UNIT 2 ======== -->
+<div class="section" id="u2">
+  <div class="unit-header">
+    <div class="unit-number">UNIT 2 · CHAPTER 6</div>
+    <div class="unit-title">Functions &amp;<br>Program Design</div>
+    <div class="unit-desc">Writing reusable functions, declaring prototypes, designing with flowcharts and pseudocode, and the seven-segment display lookup table pattern used throughout the exam.</div>
+    <div class="unit-tags">
+      <span class="badge b-blue">prototypes</span>
+      <span class="badge b-green">return values</span>
+      <span class="badge b-amber">7-segment</span>
+      <span class="badge b-purple">switch-case</span>
+      <span class="badge b-pink">ASCII conversion</span>
+    </div>
+  </div>
+
+  <div class="sec-label">Function Anatomy</div>
+
+  <div class="card">
+    <div class="card-title">Three parts of a C function</div>
+    <div class="card-body">
+      <pre><span class="cm">// ── 1. PROTOTYPE (at top of file, before main) ──────────</span>
+<span class="type">char</span> <span class="fn">SegConvert</span>(<span class="type">char</span> SegValue);   <span class="cm">// return type, name, param types</span>
+
+<span class="cm">// ── 2. CALL (anywhere after prototype) ───────────────────</span>
+<span class="type">int</span> <span class="fn">main</span>() {
+  <span class="type">char</span> B = <span class="fn">SegConvert</span>(A);          <span class="cm">// pass A, receive return value</span>
+  Seg1 = B;
+}
+
+<span class="cm">// ── 3. DEFINITION (can be after main) ────────────────────</span>
+<span class="type">char</span> <span class="fn">SegConvert</span>(<span class="type">char</span> SegValue) {
+  <span class="type">char</span> SegByte = <span class="num">0x00</span>;
+  <span class="kw">switch</span> (SegValue) {
+    <span class="kw">case</span> <span class="num">0</span>: SegByte = <span class="num">0x3F</span>; <span class="kw">break</span>;
+    <span class="kw">case</span> <span class="num">1</span>: SegByte = <span class="num">0x06</span>; <span class="kw">break</span>;
+    <span class="cm">// ...</span>
+  }
+  <span class="kw">return</span> SegByte;   <span class="cm">// returns single value to caller</span>
+}</pre>
+
+      <div class="callout callout-info">
+        <strong>Rule:</strong> If the definition appears <em>before</em> main(), it acts as its own prototype — no separate prototype needed. If it appears <em>after</em> main(), a prototype at the top is required.
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card accent-green">
+      <div class="card-title">Advantages of functions</div>
+      <div class="card-body"><ul>
+        <li>Written and compiled <strong>once</strong>, called many times — saves program memory</li>
+        <li>Can be reused across different programs</li>
+        <li>Multiple engineers can each own separate functions</li>
+        <li>Clean, readable, abstracted code</li>
+        <li>Testable in isolation</li>
+      </ul></div>
+    </div>
+    <div class="card accent-red">
+      <div class="card-title">Limitations</div>
+      <div class="card-body"><ul>
+        <li>Small execution overhead (jump + return instructions)</li>
+        <li>Only <strong>one value</strong> can be returned</li>
+        <li>Arrays <strong>cannot</strong> be passed directly to or from functions (only single values)</li>
+        <li>Deeply nested calls can be hard to trace/debug</li>
+        <li>Not ideal for extremely time-critical paths</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="sec-label">Seven-Segment Display — Core Exam Pattern</div>
+
+  <div class="card">
+    <div class="card-title">Bit mapping for 7-segment display</div>
+    <div class="card-body">
+      <p>Each bit in the output byte controls one segment LED. The standard mapping is:</p>
+      <div class="note-box">
+        <strong>Bit → Segment:</strong> &nbsp;
+        <span class="badge b-blue">bit 0 = A</span>
+        <span class="badge b-blue">bit 1 = B</span>
+        <span class="badge b-blue">bit 2 = C</span>
+        <span class="badge b-blue">bit 3 = D</span>
+        <span class="badge b-blue">bit 4 = E</span>
+        <span class="badge b-blue">bit 5 = F</span>
+        <span class="badge b-blue">bit 6 = G</span>
+        <span class="badge b-amber">bit 7 = DP (decimal point)</span>
+      </div>
+      <p style="margin-top:10px">Segment layout on the display:</p>
+      <pre><span class="cm">  A (top)</span>
+<span class="cm">F     B (upper sides)</span>
+<span class="cm">  G (middle)</span>
+<span class="cm">E     C (lower sides)</span>
+<span class="cm">  D (bottom)    DP (dot)</span></pre>
+
+      <p><strong>Method to calculate hex value:</strong></p>
+      <ol style="padding-left:18px;font-size:13px;color:var(--text2);line-height:2">
+        <li>List which segments are ON for your digit/letter</li>
+        <li>Write the 8-bit binary: DP G F E D C B A (bit 7 to bit 0)</li>
+        <li>Convert binary to hex</li>
+      </ol>
+
+      <pre><span class="cm">Digit "0" → segments A,B,C,D,E,F on, G and DP off</span>
+<span class="cm">Bit pattern: DP G F E D C B A</span>
+<span class="cm">             0  0 1 1 1 1 1 1  = 0x3F</span>
+
+<span class="cm">Digit "1" → segments B,C on only</span>
+<span class="cm">             0  0 0 0 0 1 1 0  = 0x06</span>
+
+<span class="cm">Letter "A" → segments A,B,C,E,F,G on (not D, not DP)</span>
+<span class="cm">             0  1 1 1 0 1 1 1  = 0x77</span>
+
+<span class="cm">Letter "b" (lowercase) → B,C,D,E,F,G on (not A)</span>
+<span class="cm">             0  1 1 1 1 1 0 0  = 0x7C</span>
+
+<span class="cm">Letter "C" (uppercase) → A,D,E,F on</span>
+<span class="cm">             0  0 1 1 1 0 0 1  = 0x39</span></pre>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">ASCII to decimal conversion</div>
+    <div class="card-body">
+      <p>ASCII encodes keyboard characters as 8-bit values. Digit keys '0'–'9' are stored as 0x30–0x39. The upper nibble is always 0x3 for digits.</p>
+      <pre><span class="cm">To convert ASCII digit to actual integer:</span>
+decimal = ascii_char &amp; <span class="num">0x0F</span>;   <span class="cm">// AND masks out upper nibble</span>
+
+<span class="cm">Example: '5' = 0x35</span>
+<span class="cm">  0x35 & 0x0F = 0x05 = 5  ✓</span>
+
+<span class="cm">Example: '0' = 0x30</span>
+<span class="cm">  0x30 & 0x0F = 0x00 = 0  ✓</span></pre>
+
+      <div class="callout callout-tip">
+        <strong>💡 Tip:</strong> This conversion appears in the <code>GetKeyInput()</code> function from Program Example 6.3: <code>return (c &amp; 0x0F);</code>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">Flowcharts &amp; Pseudocode</div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Flowchart symbols</div>
+      <div class="card-body">
+        <table class="tbl">
+          <tr><th>Symbol</th><th>Meaning</th></tr>
+          <tr><td>Oval</td><td>Start / Stop</td></tr>
+          <tr><td>Rectangle</td><td>Process / Computation</td></tr>
+          <tr><td>Diamond</td><td>Decision (yes/no branch)</td></tr>
+          <tr><td>Parallelogram</td><td>Input or Output</td></tr>
+          <tr><td>Double-sided rect</td><td>Function call</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Pseudocode rules</div>
+      <div class="card-body"><ul>
+        <li>Plain English — no specific language syntax</li>
+        <li>Use indentation to show loops and decisions</li>
+        <li>Use arrows or loops to show repetition</li>
+        <li>Name functions clearly: <code>SegConvert(A)</code></li>
+        <li>Both flowcharts and pseudocode are valid design tools — many projects use both</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="sec-label">Unit 2 Practice Questions</div>
+  <div id="u2-qs"></div>
+</div>
+
+<!-- ======== UNIT 3 ======== -->
+<div class="section" id="u3">
+  <div class="unit-header">
+    <div class="unit-number">UNIT 3 · CHAPTER 6</div>
+    <div class="unit-title">Modular Code &amp;<br>Compilation</div>
+    <div class="unit-desc">Splitting programs into multiple files, using header files correctly, preprocessor directives, and the three-stage compilation pipeline from source to executable binary.</div>
+    <div class="unit-tags">
+      <span class="badge b-blue">#include</span>
+      <span class="badge b-blue">#define</span>
+      <span class="badge b-blue">#ifndef</span>
+      <span class="badge b-purple">extern</span>
+      <span class="badge b-green">compiler → linker</span>
+    </div>
+  </div>
+
+  <div class="sec-label">Why Modular Programming</div>
+
+  <div class="card">
+    <div class="card-title">Benefits of splitting into multiple files</div>
+    <div class="card-body"><ul>
+      <li>Multiple engineers work simultaneously on different features</li>
+      <li>Each file has a clear, single responsibility</li>
+      <li>A feature can be updated without touching unrelated code</li>
+      <li>Functions can be reused across different projects</li>
+      <li>Easier to read, test, and maintain at scale</li>
+    </ul>
+    <div class="callout callout-info">
+      <strong>Example:</strong> A vending machine has one file for actuator control and another for display/keypad. If the keypad is upgraded, only that file changes.
+    </div>
+    </div>
+  </div>
+
+  <div class="sec-label">File Structure Pattern</div>
+
+  <div class="card">
+    <div class="card-title">Standard modular layout</div>
+    <div class="card-body">
+      <pre><span class="cm">main.cpp         ← includes headers, contains main() only</span>
+<span class="cm">SegDisplay.cpp   ← OWNS BusOut objects + display functions</span>
+<span class="cm">SegDisplay.h     ← extern declarations + function prototypes</span>
+<span class="cm">HostIO.cpp       ← OWNS Serial object + keyboard functions</span>
+<span class="cm">HostIO.h         ← extern declarations + function prototypes</span></pre>
+
+      <p style="margin-top:10px"><strong>Rule:</strong> Every .cpp file has an associated .h file. <code>main.cpp</code> does not need its own header — it only #includes others.</p>
+      <p><strong>Header files</strong> contain: declarations (extern), prototypes, #define constants, #include directives.</p>
+      <p><strong>Source files (.cpp)</strong> contain: actual function definitions, object instantiation (the real pin assignments).</p>
+    </div>
+  </div>
+
+  <div class="sec-label">Compilation Pipeline</div>
+
+  <div class="card accent-blue">
+    <div class="card-title">Three stages: preprocessor → compiler → linker</div>
+    <div class="card-body">
+      <div class="grid3" style="margin-bottom:14px">
+        <div class="note-box">
+          <strong style="color:var(--accent)">Stage 1: Preprocessor</strong><br>
+          Runs before compilation. Handles all <code>#</code> directives. <code>#include</code> = copy-paste the file. <code>#define</code> = text substitution. <code>#ifndef</code> = conditional inclusion.
+        </div>
+        <div class="note-box">
+          <strong style="color:var(--green)">Stage 2: Compiler</strong><br>
+          Converts each .cpp file into an object (.o) file. Checks syntax. A program can have no syntax errors but still be logically wrong.
+        </div>
+        <div class="note-box">
+          <strong style="color:var(--accent2)">Stage 3: Linker</strong><br>
+          Combines all .o files + library files → one .bin executable. Resolves function addresses, manages memory. Catches missing definitions.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">Preprocessor Directives</div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">#include — file inclusion</div>
+      <div class="card-body">
+        <p>Acts as copy-paste. The preprocessor replaces the directive with the full contents of the named file.</p>
+        <pre><span class="kw">#include</span> <span class="str">"mbed.h"</span>     <span class="cm">// project-local file</span>
+<span class="kw">#include</span> &lt;stdio.h&gt;    <span class="cm">// system library</span>
+<span class="kw">#include</span> <span class="str">"HostIO.h"</span>   <span class="cm">// your own header</span></pre>
+        <div class="callout callout-danger">
+          If two files both <code>#include</code> the same header with no guard, the preprocessor copies it into both, causing duplicate variable declarations — a compiler error.
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">#define — named constants</div>
+      <div class="card-body">
+        <p>Creates named constants that the preprocessor substitutes before compilation. <strong>Zero memory cost</strong> — it's pure text replacement.</p>
+        <pre><span class="kw">#define</span> PI 3.141592
+<span class="kw">#define</span> MAX_SIZE 255
+<span class="kw">#define</span> SAMPLE_FREQ 44100
+
+<span class="cm">// In code, the preprocessor replaces:</span>
+area = PI * r * r;
+<span class="cm">// becomes: area = 3.141592 * r * r;</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">#ifndef — include guard (critical exam topic)</div>
+    <div class="card-body">
+      <p>Prevents a header from being included more than once, solving the duplicate declaration problem.</p>
+      <pre><span class="cm">// Inside SegDisplay.h:</span>
+<span class="kw">#ifndef</span> SEGDISPLAY_H      <span class="cm">// "if SEGDISPLAY_H is not yet defined"</span>
+<span class="kw">#define</span> SEGDISPLAY_H      <span class="cm">// define it now (marks as processed)</span>
+
+<span class="kw">#include</span> <span class="str">"mbed.h"</span>
+<span class="kw">extern</span> <span class="type">BusOut</span> Seg1;       <span class="cm">// declarations</span>
+<span class="kw">extern</span> <span class="type">BusOut</span> Seg2;
+<span class="type">void</span> <span class="fn">SegInit</span>(<span class="type">void</span>);         <span class="cm">// prototypes</span>
+<span class="type">char</span> <span class="fn">SegConvert</span>(<span class="type">char</span>);
+
+<span class="kw">#endif</span>                     <span class="cm">// end of conditional block</span></pre>
+
+      <p>The first time any file includes this header, <code>SEGDISPLAY_H</code> gets defined. Any subsequent include finds it already defined and skips the entire block.</p>
+    </div>
+  </div>
+
+  <div class="card accent-purple">
+    <div class="card-title">extern — sharing objects globally</div>
+    <div class="card-body">
+      <p>mbed objects (BusOut, Serial, SPI, etc.) must be <strong>created</strong> (instantiated) exactly once in one source file. Other files use <code>extern</code> to reference the same object without creating a new one.</p>
+
+      <pre><span class="cm">// SegDisplay.cpp — CREATES the object (pins assigned here)</span>
+<span class="type">BusOut</span> Seg1(p5, p6, p7, p8, p9, p10, p11, p12);
+
+<span class="cm">// SegDisplay.h — DECLARES it for other files to use</span>
+<span class="kw">extern</span> <span class="type">BusOut</span> Seg1;    <span class="cm">// no pin numbers — already defined above</span>
+
+<span class="cm">// main.cpp — uses it (includes SegDisplay.h)</span>
+Seg1 = <span class="fn">SegConvert</span>(digit);</pre>
+
+      <div class="callout callout-warn">
+        <strong>Key point:</strong> <code>extern</code> is a declaration, not a definition. It tells the compiler "this object exists somewhere else." The linker resolves it later.
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">Unit 3 Practice Questions</div>
+  <div id="u3-qs"></div>
+</div>
+
+<!-- ======== UNIT 4: SPI ======== -->
+<div class="section" id="u4">
+  <div class="unit-header">
+    <div class="unit-number">UNIT 4 · CHAPTER 7</div>
+    <div class="unit-title">SPI — Serial Peripheral<br>Interface</div>
+    <div class="unit-desc">Synchronous serial communication with a dedicated clock. Master controls all activity; slaves respond. Full duplex via shift registers. The exam tests pin order, modes, and slave select logic.</div>
+    <div class="unit-tags">
+      <span class="badge b-blue">MOSI / MISO / SCLK</span>
+      <span class="badge b-amber">Slave Select</span>
+      <span class="badge b-green">full duplex</span>
+      <span class="badge b-purple">SPI modes 0-3</span>
+    </div>
+  </div>
+
+  <div class="sec-label">How SPI Works</div>
+
+  <div class="card">
+    <div class="card-title">SPI fundamentals</div>
+    <div class="card-body">
+      <p>SPI uses <strong>shift registers</strong> at both ends. Each clock pulse moves one bit out of the master and into the slave simultaneously. After 8 clock pulses, a full byte has been exchanged in both directions — this is called <strong>full duplex</strong>.</p>
+
+      <div class="grid2" style="margin:12px 0">
+        <div class="note-box">
+          <strong style="color:var(--accent)">Signal lines:</strong><br>
+          <span class="badge b-blue">MOSI</span> Master Out, Slave In<br>
+          <span class="badge b-blue">MISO</span> Master In, Slave Out<br>
+          <span class="badge b-blue">SCLK</span> Serial Clock (master drives)<br>
+          <span class="badge b-amber">SS/CS</span> Slave Select (active LOW)
+        </div>
+        <div class="note-box">
+          <strong style="color:var(--accent)">Number of wires:</strong><br>
+          For 1 slave: 4 wires (MOSI, MISO, SCLK, SS)<br>
+          For n slaves: 3 + n wires<br><br>
+          <span style="color:var(--red)">This is SPI's main scalability weakness.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">mbed SPI Declaration</div>
+
+  <div class="card accent-amber">
+    <div class="card-title">Constructor pin order — tested on every exam</div>
+    <div class="card-body">
+      <pre><span class="cm">// SPI(MOSI, MISO, SCLK)  — always this exact order!</span>
+<span class="type">SPI</span> display(p11, p12, p13);         <span class="cm">// p11=MOSI, p12=MISO, p13=SCLK</span>
+<span class="type">DigitalOut</span> cs(p14);                 <span class="cm">// Slave Select = separate DigitalOut</span>
+
+display.<span class="fn">format</span>(<span class="num">8</span>, <span class="num">0</span>);               <span class="cm">// 8-bit words, Mode 0</span>
+display.<span class="fn">frequency</span>(<span class="num">1000000</span>);        <span class="cm">// 1 MHz clock</span></pre>
+
+      <div class="callout callout-danger">
+        <strong>🚫 Common errors:</strong> Swapping MOSI and SCLK positions. Declaring SS as <code>DigitalIn</code> instead of <code>DigitalOut</code> (you drive it, so it's an output). Forgetting MISO in the constructor even if you don't use it.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Complete SPI transaction</div>
+    <div class="card-body">
+      <pre><span class="kw">void</span> <span class="fn">displayWrite</span>(<span class="type">char</span> letter) {
+  cs = <span class="num">0</span>;                              <span class="cm">// pull SS LOW → select slave</span>
+  display.<span class="fn">write</span>(<span class="fn">segConvert</span>(letter));   <span class="cm">// send byte, clock data out</span>
+  cs = <span class="num">1</span>;                              <span class="cm">// pull SS HIGH → deselect</span>
+  <span class="cm">// display latches on this LOW→HIGH edge</span>
+}</pre>
+
+      <p><strong>Active-low slave select:</strong> 0 = selected, 1 = deselected. The device latches/updates when SS returns HIGH (rising edge).</p>
+    </div>
+  </div>
+
+  <div class="sec-label">SPI Modes</div>
+
+  <div class="card">
+    <div class="card-title">Four clock modes (polarity × phase)</div>
+    <div class="card-body">
+      <table class="tbl">
+        <tr><th>Mode</th><th>CPOL (idle level)</th><th>CPHA (sample edge)</th><th>Common use</th></tr>
+        <tr><td>0</td><td>Clock idles LOW</td><td>Rising edge</td><td>Most sensors (default)</td></tr>
+        <tr><td>1</td><td>Clock idles LOW</td><td>Falling edge</td><td>Some ADCs</td></tr>
+        <tr><td>2</td><td>Clock idles HIGH</td><td>Falling edge</td><td>Some displays</td></tr>
+        <tr><td>3</td><td>Clock idles HIGH</td><td>Rising edge</td><td>ADXL345 accelerometer</td></tr>
+      </table>
+      <pre style="margin-top:10px">display.<span class="fn">format</span>(<span class="num">8</span>, <span class="num">0</span>);  <span class="cm">// (bits, mode)</span>
+display.<span class="fn">format</span>(<span class="num">8</span>, <span class="num">3</span>);  <span class="cm">// ADXL345 uses Mode 3</span></pre>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">mbed SPI API summary</div>
+    <div class="card-body">
+      <table class="tbl">
+        <tr><th>Function</th><th>Purpose</th></tr>
+        <tr><td>SPI name(mosi,miso,sclk)</td><td>Create SPI master port</td></tr>
+        <tr><td>name.format(bits, mode)</td><td>Set word size (4-16) and mode (0-3)</td></tr>
+        <tr><td>name.frequency(hz)</td><td>Set clock frequency in Hz</td></tr>
+        <tr><td>name.write(byte)</td><td>Send byte, returns simultaneously received byte</td></tr>
+        <tr><td>SPISlave s(mo,mi,sc,ss)</td><td>Create SPI slave (4 pins including SS)</td></tr>
+        <tr><td>s.receive()</td><td>Returns 1 if master has sent data</td></tr>
+        <tr><td>s.read()</td><td>Read byte received from master</td></tr>
+        <tr><td>s.reply(val)</td><td>Stage byte to send on next master clock</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card accent-green">
+      <div class="card-title">SPI advantages</div>
+      <div class="card-body"><ul>
+        <li>Simple hardware, inexpensive</li>
+        <li>Fast — up to tens of MHz</li>
+        <li>Full duplex (simultaneous send &amp; receive)</li>
+        <li>No addressing overhead</li>
+        <li>Widely supported by sensors/ICs</li>
+      </ul></div>
+    </div>
+    <div class="card accent-red">
+      <div class="card-title">SPI disadvantages</div>
+      <div class="card-body"><ul>
+        <li>Needs 1 dedicated SS wire per slave</li>
+        <li>No acknowledgment from receiver</li>
+        <li>No error checking or detection</li>
+        <li>No addressing — only one slave active at a time</li>
+        <li>Not suitable for high-reliability or medical systems</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="sec-label">Unit 4 Practice Questions</div>
+  <div id="u4-qs"></div>
+</div>
+
+<!-- ======== UNIT 5: I2C ======== -->
+<div class="section" id="u5">
+  <div class="unit-header">
+    <div class="unit-number">UNIT 5 · CHAPTER 7</div>
+    <div class="unit-title">I²C — Inter-Integrated<br>Circuit Bus</div>
+    <div class="unit-desc">Two-wire bus with addressing and acknowledgment. Many devices share the same two wires. The master addresses a specific slave before transferring data. Half duplex — one direction at a time.</div>
+    <div class="unit-tags">
+      <span class="badge b-blue">SDA / SCL</span>
+      <span class="badge b-amber">7-bit addressing</span>
+      <span class="badge b-green">ACK / NACK</span>
+      <span class="badge b-purple">repeated START</span>
+      <span class="badge b-pink">pull-up resistors</span>
+    </div>
+  </div>
+
+  <div class="sec-label">I²C Fundamentals</div>
+
+  <div class="card">
+    <div class="card-title">How I²C works</div>
+    <div class="card-body">
+      <p>All devices share just <strong>two wires</strong>: SCL (clock) and SDA (data). Every slave has a unique 7-bit address baked into the chip at manufacture. The master announces which slave it wants to talk to at the start of every transaction.</p>
+
+      <div class="grid2" style="margin:12px 0">
+        <div class="note-box">
+          <strong style="color:var(--accent)">Open-drain lines:</strong><br>
+          Devices can only pull lines LOW. Lines go HIGH passively through <strong>pull-up resistors</strong> (2.2–4.7 kΩ to 3.3V or 5V). This is why pull-up resistors are essential and must match the operating voltage.
+        </div>
+        <div class="note-box">
+          <strong style="color:var(--accent)">Start &amp; Stop conditions:</strong><br>
+          START: SDA goes HIGH→LOW while SCL is HIGH<br>
+          STOP: SDA goes LOW→HIGH while SCL is HIGH<br>
+          Data bits only change when SCL is LOW.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">Address Encoding — Most Tested Topic</div>
+
+  <div class="card accent-amber">
+    <div class="card-title">7-bit address → 8-bit address byte</div>
+    <div class="card-body">
+      <p>The mbed I²C API uses an 8-bit address format. You <strong>left-shift the 7-bit address by 1</strong> and set bit 0 as the R/W bit.</p>
+
+      <pre><span class="cm">Example: 7-bit address = 1001011 binary = 0x4B = 75 decimal</span>
+
+<span class="cm">Write address (R/W = 0):</span>
+addr = <span class="num">0x4B</span> &lt;&lt; <span class="num">1</span> = <span class="num">0x96</span>      <span class="cm">// bit 0 = 0</span>
+
+<span class="cm">Read address (R/W = 1):</span>
+addr | <span class="num">0x01</span> = <span class="num">0x96</span> | <span class="num">0x01</span> = <span class="num">0x97</span>
+
+<span class="cm">Common example from exam:</span>
+<span class="cm">1001011 → shift left 1 → 10010110 → 0x96 for write</span>
+<span class="cm">                                    0x97 for read</span></pre>
+
+      <div class="callout callout-danger">
+        <strong>🚫 Trap:</strong> <code>addr = 75</code> (raw decimal) or <code>addr = 1001011</code> (binary literal) are WRONG. The mbed API requires the shifted 8-bit value. Always calculate: (7-bit address) × 2 = write address.
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">Transaction Structure</div>
+
+  <div class="card">
+    <div class="card-title">Reading from an I²C register — two-phase transaction</div>
+    <div class="card-body">
+      <p>Reading a register requires first telling the device which register you want (write phase), then asking for the data (read phase). These are joined with a <strong>repeated START</strong>:</p>
+
+      <pre><span class="cm">── PHASE 1: Write phase ─────────────────────────────────</span>
+sensor.<span class="fn">start</span>();
+sensor.<span class="fn">write</span>(addr);      <span class="cm">// 8-bit addr with R/W=0 (write)</span>
+sensor.<span class="fn">write</span>(<span class="num">0x00</span>);       <span class="cm">// register number to read from</span>
+<span class="cm">// NO stop here — keep bus control</span>
+
+<span class="cm">── PHASE 2: Read phase ──────────────────────────────────</span>
+sensor.<span class="fn">start</span>();            <span class="cm">// REPEATED START (changes direction)</span>
+sensor.<span class="fn">write</span>(addr | <span class="num">0x01</span>); <span class="cm">// address with R/W=1 (read)</span>
+<span class="type">int</span> temp = sensor.<span class="fn">read</span>(<span class="num">0</span>); <span class="cm">// read byte; 0=NACK (last byte)</span>
+sensor.<span class="fn">stop</span>();             <span class="cm">// release bus</span></pre>
+
+      <p><strong>Multi-byte version (cleaner):</strong></p>
+      <pre>array[<span class="num">0</span>] = <span class="num">0x00</span>;                              <span class="cm">// register pointer</span>
+sensor.<span class="fn">write</span>(addr, array, <span class="num">1</span>, <span class="kw">true</span>);          <span class="cm">// true = no STOP</span>
+sensor.<span class="fn">read</span>(addr | <span class="num">0x01</span>, array, <span class="num">1</span>);         <span class="cm">// read 1 byte</span>
+temp = array[<span class="num">0</span>];</pre>
+
+      <div class="callout callout-tip">
+        <strong>Why the repeated START in the middle?</strong> The first half sends the register address (master writes). The second half receives data (master reads). A repeated START switches data direction <em>without</em> releasing the bus to another master. This is the answer to exam Q16 and similar questions.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">mbed I²C master API</div>
+    <div class="card-body">
+      <table class="tbl">
+        <tr><th>Function</th><th>Purpose</th></tr>
+        <tr><td>I2C name(sda, scl)</td><td>Create master — SDA first, SCL second!</td></tr>
+        <tr><td>name.frequency(hz)</td><td>Set clock (100k, 400k, 3.4M Hz)</td></tr>
+        <tr><td>name.write(addr,buf,n,rep)</td><td>Write n bytes; rep=true for repeated start</td></tr>
+        <tr><td>name.read(addr,buf,n)</td><td>Read n bytes into buffer</td></tr>
+        <tr><td>name.start()</td><td>Send START condition manually</td></tr>
+        <tr><td>name.stop()</td><td>Send STOP condition manually</td></tr>
+        <tr><td>name.write(byte)</td><td>Write single byte manually (after start)</td></tr>
+        <tr><td>name.read(ack)</td><td>Read single byte; 0=NACK (last), 1=ACK</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card accent-green">
+      <div class="card-title">I²C advantages over SPI</div>
+      <div class="card-body"><ul>
+        <li>Only 2 wires regardless of number of slaves</li>
+        <li>Built-in addressing — no extra SS wires</li>
+        <li>Acknowledgment — master knows if slave responded</li>
+        <li>Multi-master capable (arbitration)</li>
+        <li>Devices can be added/removed easily</li>
+      </ul></div>
+    </div>
+    <div class="card accent-red">
+      <div class="card-title">I²C limitations</div>
+      <div class="card-body"><ul>
+        <li>Slower than SPI (max 3.4 Mbit/s vs tens of MHz)</li>
+        <li>Half duplex — one direction at a time</li>
+        <li>Susceptible to EMI — no real error correction</li>
+        <li>Not suitable for medical/motor vehicle applications</li>
+        <li>Pull-up resistors required — adds component count</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="sec-label">Unit 5 Practice Questions</div>
+  <div id="u5-qs"></div>
+</div>
+
+<!-- ======== UNIT 6: UART ======== -->
+<div class="section" id="u6">
+  <div class="unit-header">
+    <div class="unit-number">UNIT 6 · CHAPTER 7</div>
+    <div class="unit-title">UART, Timers &amp;<br>AnalogIn</div>
+    <div class="unit-desc">Asynchronous serial with no clock wire. Baud rate timing math. Ticker/Timeout/Timer differences. AnalogIn scaling — all appear on exams.</div>
+    <div class="unit-tags">
+      <span class="badge b-blue">UART / Serial</span>
+      <span class="badge b-amber">baud rate</span>
+      <span class="badge b-green">Ticker</span>
+      <span class="badge b-purple">Timeout / Timer</span>
+      <span class="badge b-pink">AnalogIn</span>
+    </div>
+  </div>
+
+  <div class="sec-label">Asynchronous Serial</div>
+
+  <div class="card">
+    <div class="card-title">How UART works — no clock wire</div>
+    <div class="card-body">
+      <p>SPI and I²C send a clock signal with every message. UART doesn't. Instead, <strong>both sides are pre-configured to the exact same baud rate</strong>. Each byte is surrounded by start and stop bits so the receiver knows when data begins and ends.</p>
+
+      <pre><span class="cm">IDLE(1)→[START:0]→[D0 D1 D2 D3 D4 D5 D6 D7]→[STOP:1]→IDLE(1)</span>
+<span class="cm">                  LSB first ──────────────── MSB last</span></pre>
+
+      <div class="grid2" style="margin:12px 0">
+        <div class="note-box">
+          <strong style="color:var(--accent)">Key facts:</strong><br>
+          • Line idles HIGH<br>
+          • START bit is always LOW<br>
+          • Data transmitted <strong>LSB first</strong><br>
+          • STOP bit returns line to HIGH<br>
+          • 1 frame = 10 bits (1+8+1)
+        </div>
+        <div class="note-box">
+          <strong style="color:var(--accent)">Timing formula:</strong><br>
+          Bit duration = 1 / baud_rate<br><br>
+          At 9600 baud: 1/9600 ≈ <strong>104 µs</strong>/bit<br>
+          Full frame (10 bits): ≈ <strong>1.04 ms</strong>/byte<br><br>
+          At 115200: ≈ 8.68 µs/bit, ≈ 86.8 µs/byte
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">mbed Serial (UART) API</div>
+    <div class="card-body">
+      <pre><span class="type">Serial</span> async_port(p9, p10); <span class="cm">// TX first, RX second</span>
+async_port.<span class="fn">baud</span>(<span class="num">9600</span>);      <span class="cm">// set baud rate</span>
+async_port.<span class="fn">putc</span>(ch);        <span class="cm">// send one char</span>
+<span class="type">char</span> c = async_port.<span class="fn">getc</span>(); <span class="cm">// receive one char (blocking)</span>
+<span class="kw">if</span> (async_port.<span class="fn">readable</span>()) { <span class="cm">// check before getc to avoid blocking</span>
+  c = async_port.<span class="fn">getc</span>();
+}
+
+<span class="cm">// USB host terminal (special case):</span>
+<span class="type">Serial</span> pc(USBTX, USBRX);
+pc.<span class="fn">printf</span>(<span class="str">"Value = %d\n\r"</span>, temp);</pre>
+    </div>
+  </div>
+
+  <div class="sec-label">Ticker, Timeout, Timer</div>
+
+  <div class="card accent-amber">
+    <div class="card-title">Three timing objects — critical for exam</div>
+    <div class="card-body">
+      <table class="tbl">
+        <tr><th>Object</th><th>Fires</th><th>Use case</th></tr>
+        <tr><td>Ticker</td><td>Repeatedly, at fixed interval</td><td>ADC sampling, digital filters, periodic tasks</td></tr>
+        <tr><td>Timeout</td><td>Once, after a delay</td><td>One-shot timer with callback</td></tr>
+        <tr><td>Timer</td><td>Never (measure elapsed time)</td><td>Profiling, timing events manually</td></tr>
+      </table>
+
+      <pre style="margin-top:12px"><span class="type">Ticker</span> ticker;
+ticker.<span class="fn">attach</span>(myCallback, <span class="num">1</span>/<span class="num">240.0</span>);  <span class="cm">// call 240x/sec</span>
+
+<span class="type">Timeout</span> timeout;
+timeout.<span class="fn">attach</span>(myCallback, <span class="num">0.5</span>);    <span class="cm">// call once after 0.5s</span>
+
+<span class="type">Timer</span> t;
+t.<span class="fn">start</span>();
+<span class="cm">// ... do work ...</span>
+<span class="type">float</span> elapsed = t.<span class="fn">read</span>();            <span class="cm">// seconds elapsed</span></pre>
+
+      <div class="callout callout-danger">
+        <strong>🚫 Integer division trap — most common wrong answer:</strong><br>
+        <code>ticker.attach(fn, 1/240)</code> — WRONG. <code>1/240</code> is integer division = 0. Timer fires immediately.<br>
+        <code>ticker.attach(fn, 1/240.0)</code> — CORRECT. Float division = 0.00417 seconds.
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">AnalogIn — Sensor Scaling</div>
+
+  <div class="card">
+    <div class="card-title">Reading and scaling analog sensor values</div>
+    <div class="card-body">
+      <p><code>AnalogIn.read()</code> returns a float between 0.0 and 1.0, representing 0V to 3.3V (the mbed's reference voltage).</p>
+
+      <pre><span class="type">AnalogIn</span> photometer(p15);
+
+<span class="cm">// read() returns 0.0 to 1.0 (fraction of full-scale)</span>
+<span class="cm">// Full scale = 3.3V</span>
+<span class="cm">// So: voltage = read() * 3.3</span>
+
+<span class="cm">// If sensor outputs 0.005 V per lux:</span>
+<span class="cm">// voltage = lux * 0.005</span>
+<span class="cm">// Therefore: lux = voltage / 0.005 = (read() * 3.3) / 0.005</span>
+
+lux = photometer.<span class="fn">read</span>() * <span class="num">3.3</span> / <span class="num">0.005</span>;</pre>
+
+      <div class="callout callout-tip">
+        <strong>General formula:</strong> <code>physical_value = read() * 3.3 / sensitivity</code><br>
+        where sensitivity is in V per unit (e.g. V/lux, V/°C, V/g).
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">Unit 6 Practice Questions</div>
+  <div id="u6-qs"></div>
+</div>
+
+<!-- ======== MIXED QUIZ ======== -->
+<div class="section" id="quiz">
+  <div class="unit-header">
+    <div class="unit-number">MIXED EXAM PRACTICE</div>
+    <div class="unit-title">All 30 Questions</div>
+    <div class="unit-desc">Covers all six units. Questions are ordered by difficulty within each topic, matching the style and format of your ECE 3223 final exam.</div>
+  </div>
+  <div class="score-card">
+    <div>
+      <div class="score-num" id="sq-score">0/30</div>
+      <div class="score-label">questions correct</div>
+    </div>
+    <div style="flex:1">
+      <div class="score-track"><div class="score-fill" id="sq-fill" style="width:0%"></div></div>
+      <div style="font-size:11px;color:var(--text3);margin-top:5px;font-family:var(--mono)" id="sq-pct">0% complete</div>
+    </div>
+  </div>
+  <div id="all-qs"></div>
+</div>
+
+</main>
+</div>
+
+<script>
+// ── Question Bank ──────────────────────────────────────────────────────────
+const QUESTIONS = [
+  // UNIT 1 — Digital I/O (Q1–Q5)
+  {id:'q1', unit:'u1', diff:'easy',
+   q:'For a switch connected to p18, how should the mbed class object be declared?',
+   choices:['<code>DigitalOut redSw(p18);</code>','<code>DigitalIn redSw(p18);</code>','<code>AnalogIn redSw(p18);</code>','<code>redSw DigitalIn(p18);</code>'],
+   ans:1,
+   explain:'<strong>B is correct.</strong> A switch is an input — you read its state. Use <code>DigitalIn</code>. The correct syntax is <code>TypeName objectName(pin);</code> — not reversed. DigitalOut would be for driving the pin as an output (LED, relay, etc.).'},
+
+  {id:'q2', unit:'u1', diff:'easy',
+   q:'A switch connects p18 to GND. What mode should be set to reliably read the switch state?',
+   choices:['<code>redSw.mode(PullDown);</code>','<code>redSw.mode(PullUp);</code>','<code>redSw.read(PullUp);</code>','No mode needed — it reads fine floating'],
+   ans:1,
+   explain:'<strong>B is correct.</strong> The switch grounds the pin when pressed. Without a pull-up, the pin floats when the switch is open. PullUp holds the pin at logic 1 when open, so pressing = logic 0. mode() sets the internal resistor; read() just reads the current value.'},
+
+  {id:'q3', unit:'u1', diff:'med',
+   q:'A PullUp switch on p18 is pressed (closed, connected to GND). The red LED is on p20. Which instruction turns the LED ON when pressed, OFF when not pressed?',
+   choices:['<code>if (redSw == 1) redLED = 1; else redLED = 0;</code>','<code>redLED = redSw;</code>','<code>if (redSw == 0) redLED = 1; else redLED = 0;</code>','<code>if (redSw == 1) redLED = 0; else redLED = 1;</code>'],
+   ans:2,
+   explain:'<strong>C is correct.</strong> With PullUp, pressing = pin reads 0. So the "LED on when pressed" condition is <code>sw == 0</code>. <code>redLED = redSw</code> would do the opposite (LED off when pressed). This logic inversion is the #1 exam trap.'},
+
+  {id:'q4', unit:'u1', diff:'med',
+   q:'Switches on p29, p28, and p27 need to trigger interrupts when pressed. How should the objects be declared?',
+   choices:['<code>DigitalIn swA(p29), swB(p28), swC(p27);</code>','<code>InterruptIn swA(p29); InterruptIn swB(p28); InterruptIn swC(p27);</code>','<code>DigitalOut swA(p29), swB(p28), swC(p27);</code>','<code>InterruptOut swA(p29); InterruptOut swB(p28);</code>'],
+   ans:1,
+   explain:'<strong>B is correct.</strong> InterruptIn allows a callback function to be attached to a pin. DigitalIn requires manual polling — you have to check it in a loop. InterruptOut does not exist. Each pin needs its own separate InterruptIn declaration.'},
+
+  {id:'q5', unit:'u1', diff:'hard',
+   q:'Which instruction attaches a function called <code>swAInterrupt</code> to fire the instant switch A (p29, PullUp, connects to GND) is pressed?',
+   choices:['<code>swA.rise(&swAInterrupt);</code>','<code>swA.fall(swAInterrupt());</code>','<code>swA.fall(&swAInterrupt);</code>','<code>swA.attach(&swAInterrupt);</code>'],
+   ans:2,
+   explain:'<strong>C is correct.</strong> Pressing the switch pulls the pin LOW — that is a HIGH→LOW transition, which is <code>.fall()</code>. <code>.rise()</code> would fire on release. Pass the function <em>address</em> with <code>&</code> — using <code>()</code> calls the function immediately instead of storing its address. <code>.attach()</code> does not exist on InterruptIn.'},
+
+  // UNIT 2 — Functions (Q6–Q10)
+  {id:'q6', unit:'u2', diff:'easy',
+   q:'A function named <code>SegConvert</code> takes a char parameter and returns a char. It is defined after main(). What is the correct prototype?',
+   choices:['<code>SegConvert(char);</code>','<code>void SegConvert(char SegValue);</code>','<code>char SegConvert(char SegValue);</code>','<code>char SegConvert = char(SegValue);</code>'],
+   ans:2,
+   explain:'<strong>C is correct.</strong> A prototype must have: return type (<code>char</code>), function name, and parameter types in parentheses. void would mean no return value. The parameter name is optional but the type is required. Without a prototype before main(), calling the function causes a compiler error.'},
+
+  {id:'q7', unit:'u2', diff:'med',
+   q:'A seven-segment display encodes segments as bits: A=bit0, B=bit1, C=bit2, D=bit3, E=bit4, F=bit5, G=bit6, DP=bit7. What hex value represents digit "0" (segments A,B,C,D,E,F on, G and DP off)?',
+   choices:['<code>0x7F</code>','<code>0x3F</code>','<code>0x06</code>','<code>0x6F</code>'],
+   ans:1,
+   explain:'<strong>B — 0x3F is correct.</strong> Segments A through F (bits 0–5) are all ON = 111111. G (bit 6) and DP (bit 7) are OFF = 00. Binary: 00111111 = 0x3F. 0x7F would mean all segments including G are on (digit 8). 0x06 = digit 1 (only B and C).'},
+
+  {id:'q8', unit:'u2', diff:'med',
+   q:'What hex byte should be returned for letter "A" on a seven-segment display? (A = segments A,B,C,E,F,G on; D and DP off)',
+   choices:['<code>0x77</code>','<code>0x7F</code>','<code>0x39</code>','<code>0x6D</code>'],
+   ans:0,
+   explain:'<strong>A — 0x77 is correct.</strong> Segments ON: A(bit0)=1, B(bit1)=1, C(bit2)=1, D(bit3)=0, E(bit4)=1, F(bit5)=1, G(bit6)=1, DP(bit7)=0. Binary: 01110111 = 0x77. 0x7F includes D too (that\'s 8). 0x39 = C. 0x6D = 5.'},
+
+  {id:'q9', unit:'u2', diff:'med',
+   q:'A keyboard returns the ASCII character \'7\' (which is 0x37). Which instruction converts this to the integer 7?',
+   choices:['<code>value = c - 48;</code>','<code>value = c & 0x0F;</code>','<code>value = c | 0x30;</code>','Both A and B are correct'],
+   ans:3,
+   explain:'<strong>D is correct — both A and B work.</strong> ASCII digits start at 0x30 (decimal 48). Subtracting 48 gives the digit. ANDing with 0x0F strips the upper nibble (0x3_) leaving only the lower nibble. Both are valid C idioms; the exam primarily teaches the <code>& 0x0F</code> method from Program Example 6.3.'},
+
+  {id:'q10', unit:'u2', diff:'hard',
+   q:'Which statement about C functions is FALSE?',
+   choices:['A function is compiled once but can be called many times','Arrays cannot be passed directly to or from a function','A function can return multiple values using the return keyword','Function prototypes must appear before the first call to that function'],
+   ans:2,
+   explain:'<strong>C is FALSE — and therefore the correct answer.</strong> A C function can only return <em>one</em> value via the return statement. To return multiple values you need pointers, global variables, or structs. All other statements are true: compiled once (saves memory), no arrays in/out, prototype required before call.'},
+
+  // UNIT 3 — Modular Code (Q11–Q15)
+  {id:'q11', unit:'u3', diff:'easy',
+   q:'Which stage of compilation converts each .cpp source file into an object file?',
+   choices:['The linker','The preprocessor','The compiler','The assembler'],
+   ans:2,
+   explain:'<strong>C is correct.</strong> The three stages are: (1) Preprocessor — handles # directives, (2) Compiler — converts .cpp → .o object file, checks syntax, (3) Linker — combines .o files + libraries → .bin executable. The preprocessor runs before compilation and the linker runs after.'},
+
+  {id:'q12', unit:'u3', diff:'easy',
+   q:'What does the <code>#include</code> preprocessor directive do?',
+   choices:['Creates a named constant for use in the program','Links object files together into an executable','Copy-pastes the contents of the named file at that point','Declares a variable as globally accessible'],
+   ans:2,
+   explain:'<strong>C is correct.</strong> #include acts as copy-paste. The preprocessor replaces <code>#include "file.h"</code> with the entire contents of file.h. This is why including the same header twice (without a guard) causes duplicate declarations.'},
+
+  {id:'q13', unit:'u3', diff:'med',
+   q:'Why is the <code>#ifndef</code> directive commonly used in header files?',
+   choices:['To speed up compilation by skipping unchanged files','To prevent a header from being included more than once, avoiding duplicate declarations','To define functions that conditionally compile on different platforms','To link the header to its associated .cpp file'],
+   ans:1,
+   explain:'<strong>B is correct.</strong> If two .cpp files both include the same header, the preprocessor copies it twice, causing the compiler to see the same variable declared twice — an error. #ifndef checks if a unique macro is already defined; if it is, the whole file is skipped. This is called an include guard.'},
+
+  {id:'q14', unit:'u3', diff:'med',
+   q:'A <code>BusOut</code> object named <code>Seg1</code> is created in <code>SegDisplay.cpp</code>. How should it be declared in <code>SegDisplay.h</code> so that <code>main.cpp</code> can also use it?',
+   choices:['<code>BusOut Seg1;</code>','<code>extern BusOut Seg1;</code>','<code>global BusOut Seg1;</code>','<code>#define Seg1 BusOut</code>'],
+   ans:1,
+   explain:'<strong>B is correct.</strong> The <code>extern</code> keyword declares that the object exists in another file without creating a new one. This tells the compiler "trust me, Seg1 is defined elsewhere" and the linker resolves it. <code>BusOut Seg1;</code> without extern would create a second copy — a linker error.'},
+
+  {id:'q15', unit:'u3', diff:'hard',
+   q:'Files <code>afile.h</code> and <code>bfile.h</code> both contain <code>#include "cfile.h"</code>. File <code>cfile.h</code> declares <code>char count = 0;</code> with no include guard. <code>main.cpp</code> includes both afile.h and bfile.h. What happens?',
+   choices:['Compiles fine — preprocessor detects duplicates','Linker error — count is defined twice','Runtime crash — count initializes to wrong value','Only the first declaration is used; the second is ignored'],
+   ans:1,
+   explain:'<strong>B is correct.</strong> The preprocessor copies cfile.h into both afile.h and bfile.h. When main.cpp includes both, count gets declared twice. The compiler sees two definitions of the same variable and throws a "multiple definition" error. The fix: add <code>#ifndef CFILE_H / #define CFILE_H / ... / #endif</code> to cfile.h.'},
+
+  // UNIT 4 — SPI (Q16–Q20)
+  {id:'q16', unit:'u4', diff:'easy',
+   q:'An SPI master is connected to pins p11 (MOSI), p12 (MISO), p13 (SCLK), and uses p14 as an active-low slave select. How should the objects be declared?',
+   choices:['<code>SPI display(p11,p13,p14); DigitalOut cs(p12);</code>','<code>SPI display(p11,p12,p13); DigitalOut cs(p14);</code>','<code>SPI display(p11,p12,p13); DigitalIn cs(p14);</code>','<code>SPI display(p13,p12,p11); DigitalOut cs(p14);</code>'],
+   ans:1,
+   explain:'<strong>B is correct.</strong> SPI constructor takes (MOSI, MISO, SCLK) — always in that order: p11, p12, p13. MISO must be included even if not used. Slave select must be <code>DigitalOut</code> because you drive it — it is an output from the master. DigitalIn would mean you are reading it, which makes no sense for SS.'},
+
+  {id:'q17', unit:'u4', diff:'easy',
+   q:'A 74HC595 shift register display latches its data on the LOW→HIGH transition of the slave select line. Fill in the blanks: <code>cs = __; display.write(data); cs = __;</code>',
+   choices:['First=1, Second=0','First=0, Second=1','First=0, Second=0','First=1, Second=1'],
+   ans:1,
+   explain:'<strong>B — 0 then 1 — is correct.</strong> Active-low SS: pull to 0 to select the device (start transmission), send data, then pull to 1 to deselect (end transmission). The LOW→HIGH rising edge on cs = 1 triggers the 74HC595 to latch and display the data.'},
+
+  {id:'q18', unit:'u4', diff:'med',
+   q:'An SPI device requires Mode 3 (CPOL=1, CPHA=1). What does this mean for the clock?',
+   choices:['Clock idles LOW, data sampled on rising edge','Clock idles LOW, data sampled on falling edge','Clock idles HIGH, data sampled on falling edge','Clock idles HIGH, data sampled on rising edge'],
+   ans:3,
+   explain:'<strong>D is correct.</strong> Mode 3: CPOL=1 means clock idles HIGH. CPHA=1 means data is sampled on the second edge, which is the rising edge (since it started high, went low first, then rises again). The ADXL345 accelerometer uses Mode 3. The mbed call would be <code>display.format(8, 3);</code>'},
+
+  {id:'q19', unit:'u4', diff:'med',
+   q:'What is the primary disadvantage of SPI when connecting to many slave devices?',
+   choices:['SPI is too slow for multiple slaves','Each slave requires a dedicated slave select wire, so 4 slaves need 7 total wires','SPI cannot handle multiple slaves — only one is ever supported','Slaves cannot respond to the master in multi-slave setups'],
+   ans:1,
+   explain:'<strong>B is correct.</strong> For n slaves, SPI needs 3 + n wires (MOSI, MISO, SCLK, plus one SS per slave). This quickly eliminates the "few wires" advantage of serial communication. I²C solves this by using addressing on 2 wires regardless of slave count.'},
+
+  {id:'q20', unit:'u4', diff:'hard',
+   q:'An SPISlave program calls <code>ser_port.reply(switch_word)</code>. What does this do?',
+   choices:['Immediately sends switch_word to the master','Stages switch_word in the TX buffer to be sent on the NEXT clock cycle from master','Reads a value from the master into switch_word','Resets the SPI slave and queues a reply'],
+   ans:1,
+   explain:'<strong>B is correct.</strong> In SPI, the slave cannot initiate a transfer — it can only respond when the master generates clock pulses. <code>reply()</code> pre-loads the slave\'s shift register so that the data is ready to clock out the next time the master initiates a transfer. The slave doesn\'t send until the master drives the clock.'},
+
+  // UNIT 5 — I2C (Q21–Q25)
+  {id:'q21', unit:'u5', diff:'easy',
+   q:'A TC74A3 temperature sensor has a 7-bit I²C address of 1001011 binary. What value should the addr variable hold for use with the mbed I2C write API?',
+   choices:['<code>addr = 75;</code>  (decimal of 1001011)','<code>addr = 0x96;</code>  (7-bit addr left-shifted by 1)','<code>addr = 0x4B;</code>  (hex of 7-bit addr)','<code>addr = 1001011;</code>  (binary literal)'],
+   ans:1,
+   explain:'<strong>B — 0x96 is correct.</strong> The mbed I2C API uses 8-bit addresses. The 7-bit address (0x4B = 75) is left-shifted by 1 bit: 0x4B × 2 = 0x96. Bit 0 is the R/W flag — 0 for write. For read operations, use addr | 0x01 = 0x97.'},
+
+  {id:'q22', unit:'u5', diff:'easy',
+   q:'For I²C on pins p27 (SDA) and p28 (SCL), how should the mbed object be declared?',
+   choices:['<code>I2C sensor(p28, p27);</code>','<code>I2C sensor(p27, p28);</code>','<code>I2CSlave sensor(p27, p28);</code>','<code>sensor I2C(p27, p28);</code>'],
+   ans:1,
+   explain:'<strong>B is correct.</strong> The I2C constructor takes (SDA, SCL) — SDA first, SCL second. p27 = SDA, p28 = SCL, so it is I2C sensor(p27, p28). I2CSlave would be used if the mbed were acting as a slave device. Reversed syntax is invalid C++.'},
+
+  {id:'q23', unit:'u5', diff:'med',
+   q:'An I²C transaction to read a register shows a START condition in the middle of the transaction. Why?',
+   choices:['A START resets the I²C clock counter','The transaction changes from a write to a read operation without releasing bus control','Only one byte can be sent per START-STOP pair','START conditions are required between every byte in I²C'],
+   ans:1,
+   explain:'<strong>B is correct.</strong> Reading a register requires two sub-transactions: (1) write phase — master sends the register address to slave, (2) read phase — slave sends data back to master. A STOP would release the bus (another master could take over). A repeated START keeps the master in control while switching from write to read direction.'},
+
+  {id:'q24', unit:'u5', diff:'med',
+   q:'Which code correctly implements the first half of an I²C read transaction (write phase: send register address 0x00 to device at addr=0x90)?',
+   choices:['<code>sensor.start(); sensor.write(addr|1); sensor.write(0);</code>','<code>sensor.start(); sensor.write(addr); sensor.write(0);</code>','<code>sensor.write(addr, 0, 1);</code>','<code>sensor.read(addr, array, 1);</code>'],
+   ans:1,
+   explain:'<strong>B is correct.</strong> The write phase: START → address with R/W=0 (addr=0x90, bit0 already 0) → register number (0). Do NOT OR with 0x01 here — that would set the read bit, making it a read address. The read bit is only set in the second phase when you want data back.'},
+
+  {id:'q25', unit:'u5', diff:'hard',
+   q:'After the write phase of an I²C transaction, the second half reads one byte from the sensor. Which sequence is correct?',
+   choices:['<code>sensor.start(); sensor.write(addr); temp=sensor.read(0); sensor.stop();</code>','<code>sensor.start(); sensor.write(addr|0x01); temp=sensor.read(0); sensor.stop();</code>','<code>sensor.start(); temp=sensor.read(addr); sensor.stop();</code>','<code>sensor.read(addr, array, 1); temp=array[0];</code>'],
+   ans:1,
+   explain:'<strong>B is correct.</strong> The read phase: repeated START → address with R/W=1 (addr | 0x01) → read one byte → NACK (pass 0 to read() = no acknowledge, signals "last byte") → STOP. Answer D also works but uses a different API form. The key distinction from A is OR-ing addr with 0x01 to set the read bit.'},
+
+  // UNIT 6 — UART & Timers (Q26–Q30)
+  {id:'q26', unit:'u6', diff:'easy',
+   q:'Which mbed timing object should be used to call a function repeatedly at a fixed interval?',
+   choices:['Timer','Timeout','Ticker','Serial'],
+   ans:2,
+   explain:'<strong>C — Ticker is correct.</strong> Ticker fires a callback at a regular, repeating interval. Timeout fires only once after a delay. Timer measures elapsed time (like a stopwatch) but does not fire callbacks. This is the fundamental distinction tested on Q30 of the sample exam.'},
+
+  {id:'q27', unit:'u6', diff:'med',
+   q:'Which instruction correctly calls a function named <code>filter</code> at 240 times per second using a Ticker?',
+   choices:['<code>Ticker t; t.attach(filter, 1/240);</code>','<code>Ticker t; t.attach(filter, 1/240.0);</code>','<code>Timeout t; t.attach(filter, 1/240.0);</code>','<code>Timer t; while(t.read() < 1/240.0) { filter(); }</code>'],
+   ans:1,
+   explain:'<strong>B is correct.</strong> Must use Ticker (not Timeout — that fires only once). Must use <code>1/240.0</code> — the 0.0 forces float division, giving 0.00417 seconds. <code>1/240</code> is integer division = 0, so the timer fires immediately with zero delay. The Timer approach blocks the CPU in a loop rather than using an interrupt.'},
+
+  {id:'q28', unit:'u6', diff:'med',
+   q:'A UART is running at 9600 baud. How long does it take to transmit one complete byte including start and stop bits?',
+   choices:['~104 µs (1 bit at 9600 baud)','~832 µs (8 data bits × 104 µs)','~1.04 ms (10 bits: 1 start + 8 data + 1 stop)','~9.6 ms (inverse of baud rate × 100)'],
+   ans:2,
+   explain:'<strong>C is correct.</strong> One bit duration = 1/9600 ≈ 104 µs. A UART frame contains 10 bits: 1 start bit + 8 data bits + 1 stop bit = 10 × 104 µs ≈ 1.04 ms. This is the standard exam calculation. Formula: frame_time = 10 / baud_rate.'},
+
+  {id:'q29', unit:'u6', diff:'med',
+   q:'A photometric sensor outputs 0.005 V per lux and is connected to an AnalogIn object named "photometer". Which instruction computes the light level in lux?',
+   choices:['<code>lux = photometer.read() * 0.005;</code>','<code>lux = photometer.read() * 3.3 * 0.005;</code>','<code>lux = photometer.read() * 3.3 / 0.005;</code>','<code>lux = photometer.read() / 0.005;</code>'],
+   ans:2,
+   explain:'<strong>C is correct.</strong> <code>read()</code> returns 0.0–1.0, representing 0–3.3V. So voltage = read() × 3.3. The sensor is 0.005 V/lux, so lux = voltage / 0.005 = read() × 3.3 / 0.005. This matches exam Q29 exactly. Answer A forgets to scale by 3.3V. Answer D forgets both the 3.3 and puts it in the denominator wrong.'},
+
+  {id:'q30', unit:'u6', diff:'hard',
+   q:'A UART runs at 115200 baud. Approximately how long does a single 8-data-bit frame take? And is UART data sent MSB first or LSB first?',
+   choices:['~8.68 µs, MSB first','~86.8 µs, LSB first','~86.8 µs, MSB first','~104 µs, LSB first'],
+   ans:1,
+   explain:'<strong>B is correct.</strong> One bit = 1/115200 ≈ 8.68 µs. Full frame = 10 bits × 8.68 µs ≈ 86.8 µs. UART transmits LSB first (least significant bit first), which is opposite to most SPI/I²C implementations. This distinction appears in Exercise 7.6 of the textbook.'}
+];
+
+// ── Render engine ──────────────────────────────────────────────────────────
+const scores = {};
+const answered = {};
+
+function renderQ(q, container) {
+  const el = document.createElement('div');
+  el.className = 'qblock'; el.id = 'qb-' + q.id;
+  el.innerHTML = `
+    <div class="q-meta">
+      <span class="q-num">Q${q.id.replace('q','')}</span>
+      <span class="q-diff ${q.diff}">${q.diff}</span>
+      <span class="q-diff" style="background:rgba(91,141,246,.1);color:var(--accent)">Unit ${q.unit.replace('u','')}</span>
+    </div>
+    <div class="q-text">${q.q}</div>
+    <div class="choices" id="ch-${q.id}">
+      ${q.choices.map((c,i)=>`<div class="choice" onclick="pick('${q.id}',${i})" id="ch-${q.id}-${i}">
+        <span class="choice-key">${String.fromCharCode(65+i)}</span><span>${c}</span>
+      </div>`).join('')}
+    </div>
+    <div class="q-actions">
+      <button class="check-btn" id="btn-${q.id}" onclick="checkQ('${q.id}',${q.ans})">Check Answer</button>
+    </div>
+    <div class="explain" id="ex-${q.id}">${q.explain}</div>`;
+  container.appendChild(el);
+}
+
+const sel = {};
+function pick(qid, idx) {
+  if (answered[qid]) return;
+  sel[qid] = idx;
+  document.querySelectorAll(`#ch-${qid} .choice`).forEach((c,i) => {
+    c.classList.toggle('selected', i===idx);
+  });
+}
+
+function checkQ(qid, correct) {
+  if (answered[qid]) return;
+  if (sel[qid] === undefined) { alert('Please select an answer first.'); return; }
+  answered[qid] = true;
+  const isCorrect = sel[qid] === correct;
+  if (isCorrect) scores[qid] = 1;
+
+  document.querySelectorAll(`#ch-${qid} .choice`).forEach((c,i) => {
+    c.classList.remove('selected');
+    if (i === correct) c.classList.add('correct');
+    else if (i === sel[qid]) c.classList.add('wrong');
+  });
+  document.getElementById('btn-' + qid).disabled = true;
+  document.getElementById('ex-' + qid).classList.add('show');
+  document.getElementById('qb-' + qid).classList.add('answered');
+  updateScore();
+}
+
+function updateScore() {
+  const total = Object.keys(answered).length;
+  const correct = Object.values(scores).filter(Boolean).length;
+  document.getElementById('sq-score').textContent = correct + '/' + 30;
+  document.getElementById('sq-fill').style.width = (total/30*100) + '%';
+  document.getElementById('sq-pct').textContent = Math.round(total/30*100) + '% answered · ' + correct + ' correct';
+}
+
+// Init — render questions into each unit section and the all-questions section
+window.onload = () => {
+  const unitContainers = {u1:'u1-qs',u2:'u2-qs',u3:'u3-qs',u4:'u4-qs',u5:'u5-qs',u6:'u6-qs'};
+  const allContainer = document.getElementById('all-qs');
+  QUESTIONS.forEach(q => {
+    const unitEl = document.getElementById(unitContainers[q.unit]);
+    if (unitEl) renderQ(q, unitEl);
+    renderQ({...q, id: q.id+'_all'}, allContainer);
+  });
+  // fix all-questions check buttons
+  document.querySelectorAll('[id^="btn-"][id$="_all"]').forEach(btn => {
+    const qid = btn.id.replace('btn-','').replace('_all','');
+    const q = QUESTIONS.find(x => x.id === qid);
+    btn.onclick = () => checkQ(q.id+'_all', q.ans);
+  });
+  document.querySelectorAll('[id^="ch-"][id*="_all"] .choice').forEach(c => {
+    const m = c.id.match(/ch-q(\d+)_all-(\d+)/);
+    if (m) c.onclick = () => pick('q'+m[1]+'_all', parseInt(m[2]));
+  });
+  updateProgress();
+};
+
+// ── Navigation ──────────────────────────────────────────────────────────────
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l => {
+    if (l.getAttribute('onclick') && l.getAttribute('onclick').includes("'"+id+"'")) l.classList.add('active');
+  });
+  window.scrollTo(0,0);
+  updateProgress();
+}
+
+function updateProgress() {
+  const sections = ['u1','u2','u3','u4','u5','u6','quiz'];
+  const cur = sections.findIndex(s => document.getElementById(s).classList.contains('active'));
+  document.getElementById('pbar').style.width = ((cur+1)/sections.length*100) + '%';
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+</script>
+</body>
+</html>
