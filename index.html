@@ -8,26 +8,59 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+
+/* ── DARK MODE (default) ── */
 :root{
   --bg:#08090d;--bg2:#0f1118;--bg3:#161b26;--bg4:#1e2535;--bg5:#252d42;
+  --border:rgba(255,255,255,.08);--border2:rgba(255,255,255,.04);--border3:rgba(255,255,255,.12);
   --accent:#5b8df6;--accent2:#8b5cf6;--green:#34d399;--amber:#fbbf24;--red:#f87171;--pink:#f472b6;
   --text:#e2e8f0;--text2:#94a3b8;--text3:#4b5563;
+  --pre-text:#c8d3e8;
   --mono:'IBM Plex Mono',monospace;--head:'Syne',sans-serif;--body:'Inter',sans-serif;
   --r:8px;--r2:14px;--r3:20px;
+  --shadow:none;
+  --hover-bg:rgba(255,255,255,.03);
+  --choice-bg:var(--bg3);
+  --choice-hover:rgba(91,141,246,.05);
+  --cm-color:#3d4d6b;
 }
+
+/* ── LIGHT MODE ── */
+body.light{
+  --bg:#f0f2f7;--bg2:#ffffff;--bg3:#f4f6fb;--bg4:#e8ecf5;--bg5:#dde2ef;
+  --border:rgba(0,0,0,.08);--border2:rgba(0,0,0,.04);--border3:rgba(0,0,0,.12);
+  --accent:#3b6ff0;--accent2:#7c3aed;--green:#059669;--amber:#d97706;--red:#dc2626;--pink:#db2777;
+  --text:#111827;--text2:#374151;--text3:#9ca3af;
+  --pre-text:#1e293b;
+  --shadow:0 1px 3px rgba(0,0,0,.06);
+  --hover-bg:rgba(0,0,0,.02);
+  --choice-bg:#f8faff;
+  --choice-hover:rgba(59,111,240,.04);
+  --cm-color:#94a3b8;
+}
+
 html{scroll-behavior:smooth}
-body{font-family:var(--body);background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6}
+body{font-family:var(--body);background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;transition:background .2s,color .2s}
+
+/* ── THEME TOGGLE ── */
+.theme-toggle{display:flex;align-items:center;gap:8px;padding:10px 20px;margin-top:4px;cursor:pointer;font-size:11px;color:var(--text3);font-family:var(--mono);transition:color .15s;user-select:none}
+.theme-toggle:hover{color:var(--text2)}
+.toggle-track{width:32px;height:18px;border-radius:9px;background:var(--bg4);border:1px solid var(--border);position:relative;transition:background .2s;flex-shrink:0}
+body.light .toggle-track{background:var(--accent)}
+.toggle-knob{width:12px;height:12px;border-radius:50%;background:#fff;position:absolute;top:2px;left:2px;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+body.light .toggle-knob{transform:translateX(14px)}
+.toggle-icon{font-size:13px}
 
 /* SIDEBAR + LAYOUT */
 .layout{display:flex;min-height:100vh}
-.sidebar{width:240px;flex-shrink:0;background:var(--bg2);border-right:1px solid #ffffff08;position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:100;padding:20px 0}
-.sidebar-logo{font-family:var(--head);font-size:13px;font-weight:800;color:var(--text);padding:0 20px 16px;border-bottom:1px solid #ffffff08;margin-bottom:12px;letter-spacing:.05em}
+.sidebar{width:240px;flex-shrink:0;background:var(--bg2);border-right:1px solid var(--border);position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:100;padding:20px 0;transition:background .2s;box-shadow:var(--shadow)}
+.sidebar-logo{font-family:var(--head);font-size:13px;font-weight:800;color:var(--text);padding:0 20px 16px;border-bottom:1px solid var(--border);margin-bottom:12px;letter-spacing:.05em}
 .sidebar-logo span{color:var(--accent)}
 .nav-unit{margin-bottom:4px}
 .nav-unit-label{font-family:var(--mono);font-size:9px;color:var(--text3);padding:6px 20px 4px;letter-spacing:.1em;text-transform:uppercase}
 .nav-link{display:block;font-size:12px;padding:7px 20px;color:var(--text2);cursor:pointer;transition:all .15s;border-left:2px solid transparent}
-.nav-link:hover{color:var(--text);background:#ffffff05}
-.nav-link.active{color:var(--accent);border-left-color:var(--accent);background:#5b8df610}
+.nav-link:hover{color:var(--text);background:var(--hover-bg)}
+.nav-link.active{color:var(--accent);border-left-color:var(--accent);background:rgba(91,141,246,.07)}
 .nav-link .sub{font-size:10px;color:var(--text3);display:block;margin-top:1px}
 
 .main{margin-left:240px;flex:1;padding:32px 40px 80px;max-width:1000px}
@@ -42,14 +75,14 @@ body{font-family:var(--body);background:var(--bg);color:var(--text);min-height:1
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 
 /* UNIT HEADER */
-.unit-header{margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid #ffffff08}
+.unit-header{margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--border)}
 .unit-number{font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:.1em;margin-bottom:8px}
 .unit-title{font-family:var(--head);font-size:28px;font-weight:800;color:var(--text);margin-bottom:8px;line-height:1.2}
 .unit-desc{font-size:14px;color:var(--text2);line-height:1.7;max-width:600px}
 .unit-tags{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap}
 
 /* CARDS */
-.card{background:var(--bg2);border:1px solid #ffffff08;border-radius:var(--r2);padding:20px 22px;margin-bottom:16px}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:20px 22px;margin-bottom:16px;box-shadow:var(--shadow);transition:background .2s,border-color .2s}
 .card.accent-blue{border-top:2px solid var(--accent)}
 .card.accent-green{border-top:2px solid var(--green)}
 .card.accent-amber{border-top:2px solid var(--amber)}
@@ -67,25 +100,27 @@ body{font-family:var(--body);background:var(--bg);color:var(--text);min-height:1
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
 
 /* CODE */
-pre{font-family:var(--mono);font-size:11.5px;background:var(--bg3);border:1px solid #ffffff08;border-radius:var(--r);padding:14px 16px;margin:10px 0;overflow-x:auto;line-height:1.9;color:#c8d3e8}
+pre{font-family:var(--mono);font-size:11.5px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;margin:10px 0;overflow-x:auto;line-height:1.9;color:var(--pre-text);transition:background .2s}
 code{font-family:var(--mono);font-size:11px;background:var(--bg4);padding:1px 5px;border-radius:4px;color:var(--accent)}
-.kw{color:#7da3f5}.fn{color:#34d399}.cm{color:#3d4d6b;font-style:italic}.str{color:#fbbf24}.num{color:#f87171}.type{color:#c084fc}
+.kw{color:#4a7de8}.fn{color:var(--green)}.cm{color:var(--cm-color);font-style:italic}.str{color:var(--amber)}.num{color:var(--red)}.type{color:var(--accent2)}
+body.light .kw{color:#2563eb}
+body.light .fn{color:#059669}
 
 /* BADGES */
 .badge{display:inline-flex;align-items:center;font-family:var(--mono);font-size:10px;padding:3px 9px;border-radius:20px;margin:2px 3px}
-.b-blue{background:rgba(91,141,246,.15);color:var(--accent);border:1px solid rgba(91,141,246,.3)}
-.b-green{background:rgba(52,211,153,.15);color:var(--green);border:1px solid rgba(52,211,153,.3)}
-.b-amber{background:rgba(251,191,36,.15);color:var(--amber);border:1px solid rgba(251,191,36,.3)}
-.b-red{background:rgba(248,113,113,.15);color:var(--red);border:1px solid rgba(248,113,113,.3)}
-.b-purple{background:rgba(139,92,246,.15);color:var(--accent2);border:1px solid rgba(139,92,246,.3)}
-.b-pink{background:rgba(244,114,182,.15);color:var(--pink);border:1px solid rgba(244,114,182,.3)}
+.b-blue{background:rgba(91,141,246,.12);color:var(--accent);border:1px solid rgba(91,141,246,.25)}
+.b-green{background:rgba(52,211,153,.12);color:var(--green);border:1px solid rgba(52,211,153,.25)}
+.b-amber{background:rgba(251,191,36,.12);color:var(--amber);border:1px solid rgba(251,191,36,.25)}
+.b-red{background:rgba(248,113,113,.12);color:var(--red);border:1px solid rgba(248,113,113,.25)}
+.b-purple{background:rgba(139,92,246,.12);color:var(--accent2);border:1px solid rgba(139,92,246,.25)}
+.b-pink{background:rgba(244,114,182,.12);color:var(--pink);border:1px solid rgba(244,114,182,.25)}
 
 /* TABLE */
 .tbl{width:100%;font-size:12px;border-collapse:collapse;margin-top:10px}
-.tbl th{font-size:10px;font-weight:600;color:var(--text2);text-align:left;padding:8px 12px;background:var(--bg3);border-bottom:1px solid #ffffff08;font-family:var(--mono);letter-spacing:.05em;text-transform:uppercase}
-.tbl td{padding:8px 12px;color:var(--text2);border-bottom:1px solid #ffffff06;line-height:1.5;font-size:12.5px}
+.tbl th{font-size:10px;font-weight:600;color:var(--text2);text-align:left;padding:8px 12px;background:var(--bg3);border-bottom:1px solid var(--border);font-family:var(--mono);letter-spacing:.05em;text-transform:uppercase}
+.tbl td{padding:8px 12px;color:var(--text2);border-bottom:1px solid var(--border2);line-height:1.5;font-size:12.5px}
 .tbl td:first-child{font-family:var(--mono);font-size:11px;color:var(--accent)}
-.tbl tr:hover td{background:#ffffff03}
+.tbl tr:hover td{background:var(--hover-bg)}
 
 /* CALLOUT */
 .callout{border-radius:var(--r);padding:12px 16px;margin:12px 0;font-size:13px;line-height:1.65}
@@ -94,16 +129,20 @@ code{font-family:var(--mono);font-size:11px;background:var(--bg4);padding:1px 5p
 .callout-danger{background:rgba(248,113,113,.08);border-left:3px solid var(--red);color:var(--text2)}
 .callout-info{background:rgba(91,141,246,.08);border-left:3px solid var(--accent);color:var(--text2)}
 .callout strong{color:var(--text);display:block;margin-bottom:4px}
+body.light .callout-warn{background:rgba(217,119,6,.07)}
+body.light .callout-tip{background:rgba(5,150,105,.07)}
+body.light .callout-danger{background:rgba(220,38,38,.07)}
+body.light .callout-info{background:rgba(59,111,240,.07)}
 
 /* SECTION DIVIDER */
 .sec-label{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;margin:24px 0 14px;display:flex;align-items:center;gap:10px}
-.sec-label::after{content:'';flex:1;height:1px;background:#ffffff08}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border)}
 
 /* QUESTIONS */
 .q-section-title{font-family:var(--head);font-size:18px;font-weight:700;color:var(--text);margin-bottom:16px;display:flex;align-items:center;gap:10px}
 .q-section-title .q-count{font-family:var(--mono);font-size:11px;color:var(--text3);font-weight:400}
-.qblock{background:var(--bg2);border:1px solid #ffffff08;border-radius:var(--r2);padding:20px 22px;margin-bottom:14px;transition:border-color .2s}
-.qblock.answered{border-color:#ffffff12}
+.qblock{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:20px 22px;margin-bottom:14px;transition:border-color .2s,background .2s;box-shadow:var(--shadow)}
+.qblock.answered{border-color:var(--border3)}
 .q-meta{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .q-num{font-family:var(--mono);font-size:10px;color:var(--text3)}
 .q-diff{font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:10px}
@@ -112,25 +151,25 @@ code{font-family:var(--mono);font-size:11px;background:var(--bg4);padding:1px 5p
 .q-diff.hard{background:rgba(248,113,113,.12);color:var(--red)}
 .q-text{font-size:13.5px;color:var(--text);margin-bottom:14px;line-height:1.65;font-weight:500}
 .choices{display:flex;flex-direction:column;gap:7px}
-.choice{display:flex;align-items:flex-start;gap:12px;padding:10px 14px;border-radius:var(--r);border:1px solid #ffffff0a;cursor:pointer;transition:all .18s;background:var(--bg3);font-size:13px;color:var(--text2);user-select:none}
-.choice:hover{border-color:rgba(91,141,246,.4);color:var(--text);background:rgba(91,141,246,.05)}
-.choice.selected{border-color:var(--accent);background:rgba(91,141,246,.08);color:var(--text)}
-.choice.correct{border-color:var(--green)!important;background:rgba(52,211,153,.1)!important;color:var(--green)!important}
+.choice{display:flex;align-items:flex-start;gap:12px;padding:10px 14px;border-radius:var(--r);border:1px solid var(--border);cursor:pointer;transition:all .18s;background:var(--choice-bg);font-size:13px;color:var(--text2);user-select:none}
+.choice:hover{border-color:rgba(91,141,246,.4);color:var(--text);background:var(--choice-hover)}
+.choice.selected{border-color:var(--accent);background:rgba(91,141,246,.07);color:var(--text)}
+.choice.correct{border-color:var(--green)!important;background:rgba(52,211,153,.09)!important;color:var(--green)!important}
 .choice.wrong{border-color:var(--red)!important;background:rgba(248,113,113,.06)!important;color:var(--red)!important}
 .choice-key{font-family:var(--mono);font-size:11px;font-weight:600;min-width:20px;color:var(--text3);flex-shrink:0;padding-top:1px}
 .choice.correct .choice-key{color:var(--green)}
 .choice.wrong .choice-key{color:var(--red)}
-.choice code{font-family:var(--mono);font-size:11px;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px}
+.choice code{font-family:var(--mono);font-size:11px;background:var(--bg4);padding:1px 5px;border-radius:3px}
 .q-actions{display:flex;align-items:center;gap:10px;margin-top:12px}
 .check-btn{font-family:var(--mono);font-size:11px;padding:8px 20px;background:var(--accent);color:#fff;border:none;border-radius:6px;cursor:pointer;transition:all .15s;letter-spacing:.02em}
-.check-btn:hover{background:#4a7de8}
+.check-btn:hover{opacity:.88}
 .check-btn:disabled{opacity:.35;cursor:default}
-.explain{margin-top:12px;font-size:12.5px;line-height:1.7;color:var(--text2);background:var(--bg3);border-radius:var(--r);padding:13px 16px;border-left:3px solid var(--green);display:none}
+.explain{margin-top:12px;font-size:12.5px;line-height:1.7;color:var(--text2);background:var(--bg3);border-radius:var(--r);padding:13px 16px;border-left:3px solid var(--green);display:none;transition:background .2s}
 .explain.show{display:block}
 .explain strong{color:var(--green)}
 
 /* SCORE TRACKER */
-.score-card{background:var(--bg2);border:1px solid #ffffff08;border-radius:var(--r2);padding:16px 20px;margin-bottom:20px;display:flex;align-items:center;gap:16px}
+.score-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:16px 20px;margin-bottom:20px;display:flex;align-items:center;gap:16px;box-shadow:var(--shadow);transition:background .2s}
 .score-num{font-family:var(--head);font-size:28px;font-weight:800;color:var(--accent)}
 .score-label{font-size:12px;color:var(--text2)}
 .score-track{flex:1;height:6px;background:var(--bg4);border-radius:3px;overflow:hidden}
@@ -148,13 +187,13 @@ code{font-family:var(--mono);font-size:11px;background:var(--bg4);padding:1px 5p
   .main{margin-left:0;padding:16px 14px 60px}
   .hamburger{display:block!important}
 }
-.hamburger{display:none;position:fixed;top:12px;left:12px;z-index:300;background:var(--bg2);border:1px solid #ffffff15;border-radius:6px;padding:7px;cursor:pointer;color:var(--text)}
+.hamburger{display:none;position:fixed;top:12px;left:12px;z-index:300;background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:7px;cursor:pointer;color:var(--text);transition:background .2s}
 
 /* HR */
-hr{border:none;border-top:1px solid #ffffff08;margin:18px 0}
+hr{border:none;border-top:1px solid var(--border);margin:18px 0}
 
 /* NOTE BOX */
-.note-box{background:var(--bg3);border-radius:var(--r);padding:14px 16px;margin:10px 0;font-size:12.5px;color:var(--text2);line-height:1.7}
+.note-box{background:var(--bg3);border-radius:var(--r);padding:14px 16px;margin:10px 0;font-size:12.5px;color:var(--text2);line-height:1.7;transition:background .2s}
 </style>
 </head>
 <body>
@@ -166,6 +205,11 @@ hr{border:none;border-top:1px solid #ffffff08;margin:18px 0}
 <!-- SIDEBAR -->
 <nav class="sidebar" id="sidebar">
   <div class="sidebar-logo">ECE <span>3223</span><br>Ch 6 &amp; 7 Notes</div>
+
+  <div class="theme-toggle" onclick="toggleTheme()" title="Toggle light/dark mode">
+    <div class="toggle-track"><div class="toggle-knob"></div></div>
+    <span id="theme-label">Light mode</span>
+  </div>
 
   <div class="nav-unit">
     <div class="nav-unit-label">Chapter 6</div>
@@ -182,8 +226,15 @@ hr{border:none;border-top:1px solid #ffffff08;margin:18px 0}
   </div>
 
   <div class="nav-unit" style="margin-top:8px">
+    <div class="nav-unit-label">Exam Topics</div>
+    <div class="nav-link" onclick="show('u7')">Unit 7 · Interrupts (Deep)<span class="sub">volatile, ISR rules, rise/fall</span></div>
+    <div class="nav-link" onclick="show('u8')">Unit 8 · SPI Waveforms<span class="sub">CS, CPOL, CPHA, read()</span></div>
+    <div class="nav-link" onclick="show('u9')">Unit 9 · I²C Deep Dive<span class="sub">ACK, address bits, transactions</span></div>
+  </div>
+
+  <div class="nav-unit" style="margin-top:8px">
     <div class="nav-unit-label">Practice</div>
-    <div class="nav-link" onclick="show('quiz')">All Questions (30)<span class="sub">Mixed exam practice</span></div>
+    <div class="nav-link" onclick="show('quiz')">All Questions (40)<span class="sub">Mixed exam practice</span></div>
   </div>
 </nav>
 
@@ -1031,12 +1082,12 @@ lux = photometer.<span class="fn">read</span>() * <span class="num">3.3</span> /
 <div class="section" id="quiz">
   <div class="unit-header">
     <div class="unit-number">MIXED EXAM PRACTICE</div>
-    <div class="unit-title">All 30 Questions</div>
-    <div class="unit-desc">Covers all six units. Questions are ordered by difficulty within each topic, matching the style and format of your ECE 3223 final exam.</div>
+    <div class="unit-title">All 40 Questions</div>
+    <div class="unit-desc">Covers all nine units including the deep interrupt, SPI waveform, and I²C quiz material. Questions match the style and format of your ECE 3223 final exam.</div>
   </div>
   <div class="score-card">
     <div>
-      <div class="score-num" id="sq-score">0/30</div>
+      <div class="score-num" id="sq-score">0/40</div>
       <div class="score-label">questions correct</div>
     </div>
     <div style="flex:1">
@@ -1045,6 +1096,346 @@ lux = photometer.<span class="fn">read</span>() * <span class="num">3.3</span> /
     </div>
   </div>
   <div id="all-qs"></div>
+</div>
+
+<!-- ======== UNIT 7: INTERRUPTS DEEP ======== -->
+<div class="section" id="u7">
+  <div class="unit-header">
+    <div class="unit-number">UNIT 7 · EXAM FOCUS</div>
+    <div class="unit-title">Interrupts — Deep Dive</div>
+    <div class="unit-desc">Everything the quizzes tested: volatile variables, ISR rules, rise vs fall, overwriting callbacks, and correct ISR function signatures. These details are high-frequency exam questions.</div>
+    <div class="unit-tags">
+      <span class="badge b-purple">volatile</span>
+      <span class="badge b-blue">rise() / fall()</span>
+      <span class="badge b-red">ISR rules</span>
+      <span class="badge b-amber">callback overwrite</span>
+      <span class="badge b-green">void fn(void)</span>
+    </div>
+  </div>
+
+  <div class="sec-label">What Happens When You Call .rise() Twice</div>
+  <div class="card accent-amber">
+    <div class="card-title">Only the LAST callback registered wins</div>
+    <div class="card-body">
+      <p>Each InterruptIn pin has a single slot for a rise callback and a single slot for a fall callback. Calling <code>.rise()</code> again <strong>overwrites</strong> the previous registration — it does not add a second listener.</p>
+      <pre><span class="type">InterruptIn</span> signal(p9);
+signal.<span class="fn">rise</span>(function1);   <span class="cm">// registered</span>
+signal.<span class="fn">rise</span>(function2);   <span class="cm">// OVERWRITES function1</span>
+<span class="cm">// Rising edge now calls: function2 only</span>
+<span class="cm">// function1 is never called again</span></pre>
+      <div class="callout callout-danger">
+        <strong>Quiz Question 1 answer:</strong> After <code>signal.rise(function1); signal.rise(function2);</code> — only <strong>function2</strong> is called on a rising edge. function1 has been replaced.
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">The volatile Keyword</div>
+  <div class="card accent-blue">
+    <div class="card-title">volatile — telling the compiler "this can change at any time"</div>
+    <div class="card-body">
+      <p>The C compiler is allowed to optimize your code. One optimization: if a variable appears not to change inside a loop, the compiler may cache it in a register and never re-read it from memory. This breaks when an interrupt function modifies that variable — the loop never sees the updated value.</p>
+      <p><code>volatile</code> tells the compiler: <strong>"always re-read this variable from memory, never cache it."</strong></p>
+      <pre><span class="cm">// Without volatile — BROKEN:</span>
+<span class="kw">int</span> flag = <span class="num">0</span>;
+<span class="kw">void</span> <span class="fn">isr</span>() { flag = <span class="num">1</span>; }    <span class="cm">// sets flag in RAM</span>
+<span class="kw">while</span> (flag == <span class="num">0</span>) {}         <span class="cm">// compiler may never re-read flag!</span>
+
+<span class="cm">// With volatile — CORRECT:</span>
+<span class="kw">volatile int</span> flag = <span class="num">0</span>;
+<span class="kw">void</span> <span class="fn">isr</span>() { flag = <span class="num">1</span>; }    <span class="cm">// sets flag in RAM</span>
+<span class="kw">while</span> (flag == <span class="num">0</span>) {}         <span class="cm">// always reads from RAM ✓</span></pre>
+      <div class="callout callout-tip">
+        <strong>Rule:</strong> Any global variable that is written inside an ISR and read outside an ISR (or vice versa) <strong>must be declared volatile</strong>.
+      </div>
+      <p style="margin-top:8px">The other keywords in the quiz are wrong:</p>
+      <ul>
+        <li><code>const</code> — makes a variable read-only; opposite of what you want</li>
+        <li><code>register</code> — hints to store in CPU register; actually breaks ISR communication</li>
+        <li><code>static</code> — preserves value between calls but doesn't fix caching</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-label">ISR Rules — What You Can and Cannot Do</div>
+  <div class="card">
+    <div class="card-title">Implications of blocking inside an ISR</div>
+    <div class="card-body">
+      <p>An ISR runs with elevated priority. While an ISR is executing, <strong>other interrupts are typically blocked</strong> (or queued, depending on priority). If your ISR calls <code>wait_us(1000000)</code> (= 1 second), no other interrupt can fire for that entire second.</p>
+      <pre><span class="kw">void</span> <span class="fn">myISR</span>() {
+  <span class="fn">wait_us</span>(<span class="num">1000000</span>);  <span class="cm">// BLOCKS for 1 second</span>
+  <span class="cm">// During this time: no other ISRs can run</span>
+  <span class="cm">// Ticker callbacks are missed</span>
+  <span class="cm">// Serial receive buffers may overflow</span>
+}</pre>
+      <div class="callout callout-danger">
+        <strong>Quiz Question 3 answer:</strong> Including <code>wait_us(1000000)</code> in an ISR means <strong>execution of other interrupt functions may be delayed until this ISR exits</strong>. It is NOT a compiler error or runtime error — it compiles and runs, but causes real-time problems.
+      </div>
+      <hr>
+      <p style="margin-top:10px"><strong>The golden ISR rule:</strong> Keep it short. Do one of these:</p>
+      <ul>
+        <li>Set a flag: <code>flag = 1;</code></li>
+        <li>Increment a counter: <code>count++;</code></li>
+        <li>Store a value: <code>lastReading = sensor.read();</code></li>
+        <li>Call a very fast function (like the displayWrite example)</li>
+      </ul>
+      <p>Then let the main loop handle the heavy work when it sees the flag.</p>
+    </div>
+  </div>
+
+  <div class="sec-label">Correct ISR Function Signature</div>
+  <div class="card accent-green">
+    <div class="card-title">void function(void) — the only valid ISR form</div>
+    <div class="card-body">
+      <p>InterruptIn callbacks must match a specific signature: they take no parameters and return nothing. The hardware interrupt mechanism has no way to pass arguments or receive return values.</p>
+      <pre><span class="cm">// ✓ CORRECT — void return, no parameters</span>
+<span class="kw">void</span> <span class="fn">swAInterrupt</span>() {
+  <span class="fn">displayWrite</span>(<span class="str">'A'</span>);
+}
+
+<span class="cm">// ✗ WRONG — has a parameter</span>
+<span class="kw">void</span> <span class="fn">swAInterrupt</span>(<span class="kw">int</span> z) { ... }
+
+<span class="cm">// ✗ WRONG — has a return value</span>
+<span class="kw">int</span> <span class="fn">swAInterrupt</span>() { ... }</span></pre>
+      <div class="callout callout-info">
+        <strong>Quiz Question 4 answer:</strong> The only valid ISR declaration start is <code>void function1(void)</code>. Both <code>int function1(...)</code> forms are wrong (non-void return). <code>void function1(int z)</code> is wrong (has parameter).
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">rise() vs fall() — Wiring Logic</div>
+  <div class="card">
+    <div class="card-title">Choosing the right edge for your circuit</div>
+    <div class="card-body">
+      <table class="tbl">
+        <tr><th>Circuit type</th><th>Switch pressed = pin reads</th><th>Use</th><th>Switch released = pin reads</th><th>Use</th></tr>
+        <tr><td>PullUp (switch to GND)</td><td>0 (falling edge)</td><td><code>.fall()</code></td><td>1 (rising edge)</td><td><code>.rise()</code></td></tr>
+        <tr><td>PullDown (switch to VCC)</td><td>1 (rising edge)</td><td><code>.rise()</code></td><td>0 (falling edge)</td><td><code>.fall()</code></td></tr>
+      </table>
+      <pre style="margin-top:12px"><span class="cm">// PullUp switch — fire on press:</span>
+swA.<span class="fn">fall</span>(&amp;pressHandler);   <span class="cm">// HIGH→LOW = pressed</span>
+
+<span class="cm">// PullUp switch — fire on release:</span>
+swB.<span class="fn">rise</span>(&amp;releaseHandler);  <span class="cm">// LOW→HIGH = released (exam Q15)</span></pre>
+    </div>
+  </div>
+
+  <div class="sec-label">Unit 7 Practice Questions</div>
+  <div id="u7-qs"></div>
+</div>
+
+<!-- ======== UNIT 8: SPI WAVEFORMS ======== -->
+<div class="section" id="u8">
+  <div class="unit-header">
+    <div class="unit-number">UNIT 8 · EXAM FOCUS</div>
+    <div class="unit-title">SPI Waveforms &amp;<br>Clock Modes</div>
+    <div class="unit-desc">Reading timing diagrams, identifying CS polarity, determining CPOL and CPHA from waveforms, and understanding how write() both sends and receives data simultaneously.</div>
+    <div class="unit-tags">
+      <span class="badge b-blue">CS polarity</span>
+      <span class="badge b-amber">CPOL / CPHA</span>
+      <span class="badge b-green">write() = send + receive</span>
+      <span class="badge b-purple">SDO bit order</span>
+    </div>
+  </div>
+
+  <div class="sec-label">Reading the CS (Chip Select) Signal</div>
+  <div class="card">
+    <div class="card-title">Active high vs active low — read the BEHAVIOR not the label</div>
+    <div class="card-body">
+      <p>The exam shows a waveform and asks about CS polarity. Look at what state CS is in <strong>during the data transfer</strong> (while SCK is toggling):</p>
+      <div class="grid2" style="margin:12px 0">
+        <div class="note-box">
+          <strong style="color:var(--green)">Active LOW (most common)</strong><br>
+          CS is HIGH at idle. CS goes LOW during the transfer. The device is selected while CS = 0.
+        </div>
+        <div class="note-box">
+          <strong style="color:var(--amber)">Active HIGH (less common)</strong><br>
+          CS is LOW at idle. CS goes HIGH during the transfer. The device is selected while CS = 1.
+        </div>
+      </div>
+      <p>From the waveform in the quiz: CS starts HIGH, drops LOW during the 8 clock pulses, then returns HIGH → <strong>active low</strong>.</p>
+      <div class="callout callout-tip">
+        <strong>The overbar (CS̄) notation:</strong> The overbar on CS̄ means active low by convention. But the exam says to answer based on the <em>behavior</em>, not the label — so trace the waveform.
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">Identifying CPOL and CPHA from Waveforms</div>
+  <div class="card accent-blue">
+    <div class="card-title">Two-step process to determine SPI mode</div>
+    <div class="card-body">
+      <p><strong>Step 1 — Find CPOL (clock polarity):</strong></p>
+      <p>Look at the SCK line when CS is HIGH (device not selected, idle state). What level is the clock at?</p>
+      <ul>
+        <li>SCK idles LOW → CPOL = 0</li>
+        <li>SCK idles HIGH → CPOL = 1</li>
+      </ul>
+      <hr>
+      <p style="margin-top:10px"><strong>Step 2 — Find CPHA (clock phase):</strong></p>
+      <p>Look at the SDO (data) line relative to the SCK edges during a transfer. Data is <strong>valid</strong> (stable, not transitioning) when it should be sampled.</p>
+      <ul>
+        <li>Data is valid on the <strong>first</strong> edge after CS asserted → CPHA = 0</li>
+        <li>Data is valid on the <strong>second</strong> edge after CS asserted → CPHA = 1</li>
+      </ul>
+      <p>Or equivalently: look at when data <em>changes</em> vs when it is <em>sampled</em>:</p>
+      <table class="tbl" style="margin-top:10px">
+        <tr><th>CPHA</th><th>Data changes on</th><th>Data sampled on</th></tr>
+        <tr><td>0</td><td>Falling edge (if CPOL=0)</td><td>Rising edge</td></tr>
+        <tr><td>1</td><td>Rising edge (if CPOL=0)</td><td>Falling edge</td></tr>
+      </table>
+      <div class="callout callout-warn">
+        <strong>From the quiz waveform:</strong> SCK idles LOW → CPOL = 0. Data is sampled on the falling edge of SCK → CPHA = 1. Mode = 01 = <strong>Mode 1</strong>. (Many students get this wrong because they assume Mode 0 is default — always check the actual waveform.)
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">SDO bit order in the waveform</div>
+    <div class="card-body">
+      <p>Look at the image in your quiz — the SDO line shows the bits in this order from left to right: <strong>?, DP, G, F, E, D, C, B, A</strong>. This means:</p>
+      <ul>
+        <li>The <strong>most significant bit (MSB) is sent first</strong> — DP is bit 7, A is bit 0</li>
+        <li>The first bit is labeled "?" because the CS just went low and the first bit is being clocked out</li>
+        <li>This matches how the 74HC595 shift register receives data: MSB first</li>
+      </ul>
+      <pre><span class="cm">// Byte sent: DP G F E D C B A  (bit 7 → bit 0, MSB first)</span>
+<span class="cm">// For digit "0": A,B,C,D,E,F on; G,DP off</span>
+<span class="cm">// DP=0, G=0, F=1, E=1, D=1, C=1, B=1, A=1 = 0x3F</span>
+display.<span class="fn">write</span>(<span class="num">0x3F</span>);</pre>
+    </div>
+  </div>
+
+  <div class="sec-label">The write() Function Returns Received Data</div>
+  <div class="card accent-green">
+    <div class="card-title">SPI has no read() — write() does both simultaneously</div>
+    <div class="card-body">
+      <p>SPI is <strong>full duplex</strong> — every clock cycle moves one bit in each direction simultaneously. The <code>write()</code> function sends your byte AND returns whatever the slave sent back at the same time.</p>
+      <pre><span class="cm">// write() sends AND receives at the same time:</span>
+<span class="type">char</span> received = display.<span class="fn">write</span>(0x3F);
+<span class="cm">// 0x3F is clocked OUT to slave</span>
+<span class="cm">// received holds what slave clocked back IN</span></pre>
+      <div class="callout callout-info">
+        <strong>Quiz Question 4 answer:</strong> The SPI class has no <code>read()</code> function. To access received data, use the return value of <code>write()</code>. The mbed generates the clock (as master), and both send and receive happen during those same clock cycles.
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">Unit 8 Practice Questions</div>
+  <div id="u8-qs"></div>
+</div>
+
+<!-- ======== UNIT 9: I2C DEEP DIVE ======== -->
+<div class="section" id="u9">
+  <div class="unit-header">
+    <div class="unit-number">UNIT 9 · EXAM FOCUS</div>
+    <div class="unit-title">I²C — ACK, Address Bits<br>&amp; Valid Transactions</div>
+    <div class="unit-desc">The quiz questions that tripped people up: pull-up resistors, decoding address+R/W bytes, ACK rules for multi-byte reads, and identifying a valid complete I²C transaction in code.</div>
+    <div class="unit-tags">
+      <span class="badge b-pink">pull-up required</span>
+      <span class="badge b-amber">address + R/W bit</span>
+      <span class="badge b-green">ACK after each byte</span>
+      <span class="badge b-blue">NACK on last byte</span>
+      <span class="badge b-purple">valid transaction</span>
+    </div>
+  </div>
+
+  <div class="sec-label">Physical Layer — Pull-up Resistors</div>
+  <div class="card accent-blue">
+    <div class="card-title">SDA and SCL require pull-up resistors</div>
+    <div class="card-body">
+      <p>I²C lines are <strong>open-drain</strong>. Every device on the bus can only pull the line LOW (to GND). No device actively drives the line HIGH. Instead, <strong>pull-up resistors</strong> connected to VCC passively return the lines to logic 1 when no device is pulling them down.</p>
+      <div class="grid2" style="margin:10px 0">
+        <div class="note-box">
+          <strong style="color:var(--red)">Without pull-ups:</strong><br>
+          The line can be pulled LOW but has nothing to pull it HIGH. The line floats at an undefined voltage when released. Communication fails completely.
+        </div>
+        <div class="note-box">
+          <strong style="color:var(--green)">With pull-ups (2.2–4.7 kΩ):</strong><br>
+          Line returns to VCC (logic 1) when no device pulls it low. Enables proper HIGH/LOW transitions for start, stop, and data bits.
+        </div>
+      </div>
+      <div class="callout callout-tip">
+        <strong>Quiz Question 1 answer:</strong> SDA and SCL require <strong>pull-up resistors</strong>. Not current limiting (those are for LEDs). Not pull-down. Without them, the bus cannot function at all.
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">Decoding the Address + R/W Byte</div>
+  <div class="card">
+    <div class="card-title">First byte after START = 7-bit address + 1 R/W bit</div>
+    <div class="card-body">
+      <p>Immediately after a START condition, the master sends an 8-bit value. The <strong>upper 7 bits are the device address</strong>. The <strong>LSB (bit 0) is the R/W flag</strong>: 0 = write, 1 = read.</p>
+      <pre><span class="cm">Example: controller sends 0b10011110 = 0x9E</span>
+
+<span class="cm">Break it down:</span>
+<span class="cm">Bits 7–1: 1001111 = 0x4F = device address 79</span>
+<span class="cm">Bit 0:    0       = WRITE operation</span>
+
+<span class="cm">So: controller wants to WRITE to device 1001111</span></pre>
+      <div class="callout callout-info">
+        <strong>Quiz Question 2 answer:</strong> 10011110 → upper 7 bits = 1001111, bit 0 = 0 (write). The controller <strong>wants to write data to device 1001111</strong>. Common trap: some students take all 8 bits as the address.
+      </div>
+      <hr>
+      <pre><span class="cm">Another example: 0b10010001 = 0x91</span>
+<span class="cm">Bits 7–1: 1001000 = device address</span>
+<span class="cm">Bit 0:    1       = READ operation</span></pre>
+    </div>
+  </div>
+
+  <div class="sec-label">ACK / NACK Rules for Multi-Byte Reads</div>
+  <div class="card accent-amber">
+    <div class="card-title">When to ACK and when to NACK during a read</div>
+    <div class="card-body">
+      <p>When the master is <strong>reading</strong> bytes from a slave, the master sends an acknowledgment after each byte to tell the slave "keep sending." After the <strong>last byte</strong>, the master sends a NACK (no acknowledgment) to signal "I'm done, stop sending."</p>
+      <table class="tbl">
+        <tr><th>Byte number</th><th>Master sends after receiving</th><th>Meaning</th></tr>
+        <tr><td>1st byte (not last)</td><td>ACK (SDA LOW)</td><td>"Got it, send more"</td></tr>
+        <tr><td>2nd byte (not last)</td><td>ACK</td><td>"Got it, send more"</td></tr>
+        <tr><td>Last byte</td><td>NACK (SDA HIGH)</td><td>"Got it, I'm done — stop"</td></tr>
+      </table>
+      <pre style="margin-top:10px"><span class="cm">// Reading 2 bytes:</span>
+byte1 = sensor.<span class="fn">read</span>(<span class="num">1</span>);  <span class="cm">// 1 = ACK → "send another"</span>
+byte2 = sensor.<span class="fn">read</span>(<span class="num">0</span>);  <span class="cm">// 0 = NACK → "last byte, stop"</span>
+sensor.<span class="fn">stop</span>();</pre>
+      <div class="callout callout-danger">
+        <strong>Quiz Question 3 answer:</strong> If reading 2 bytes — <strong>send ACK after the first byte, NACK after the second (last) byte</strong>. Many students get this backwards. NACK = "I'm done", not "I didn't get it."
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">Identifying a Valid I²C Transaction</div>
+  <div class="card">
+    <div class="card-title">What a complete valid read transaction looks like in code</div>
+    <div class="card-body">
+      <p>A valid read transaction has this structure:<br>
+      <code>start → write(addr with W bit) → write(register) → start → write(addr with R bit) → read(NACK) → stop</code></p>
+      <pre><span class="cm">// Device address: 0b1001000 = 0x48</span>
+<span class="cm">// Write addr = 0x48 &lt;&lt; 1 = 0x90</span>
+<span class="cm">// Read addr  = 0x90 | 0x01 = 0x91</span>
+
+<span class="cm">// ✓ CORRECT full read transaction:</span>
+i2c.<span class="fn">start</span>();
+i2c.<span class="fn">write</span>(<span class="num">0b10010000</span>);  <span class="cm">// addr + W bit (bit0=0)</span>
+i2c.<span class="fn">write</span>(<span class="num">0</span>);            <span class="cm">// register number</span>
+i2c.<span class="fn">start</span>();             <span class="cm">// repeated START</span>
+i2c.<span class="fn">write</span>(<span class="num">0b10010001</span>);  <span class="cm">// addr + R bit (bit0=1)</span>
+x = i2c.<span class="fn">read</span>(<span class="num">0</span>);        <span class="cm">// read, send NACK (last byte)</span>
+i2c.<span class="fn">stop</span>();</pre>
+
+      <p style="margin-top:10px"><strong>Why each wrong answer from the quiz fails:</strong></p>
+      <ul>
+        <li><code>write(0b00010000)</code> — wrong address, different device</li>
+        <li>Missing the register write step — slave doesn't know which register to return</li>
+        <li><code>read(1)</code> for the last byte — sends ACK instead of NACK, slave keeps transmitting</li>
+      </ul>
+      <div class="callout callout-info">
+        <strong>Quiz Question 4 answer:</strong> The valid sequence is <code>start → write(0b10010001 with W) → write(0) → start → write(0b10010001 with R bit) → read(0) → stop</code>. The key checkers: correct address, register write before read, NACK (0) on the last read.
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">Unit 9 Practice Questions</div>
+  <div id="u9-qs"></div>
 </div>
 
 </main>
@@ -1237,7 +1628,70 @@ const QUESTIONS = [
    q:'A UART runs at 115200 baud. Approximately how long does a single 8-data-bit frame take? And is UART data sent MSB first or LSB first?',
    choices:['~8.68 µs, MSB first','~86.8 µs, LSB first','~86.8 µs, MSB first','~104 µs, LSB first'],
    ans:1,
-   explain:'<strong>B is correct.</strong> One bit = 1/115200 ≈ 8.68 µs. Full frame = 10 bits × 8.68 µs ≈ 86.8 µs. UART transmits LSB first (least significant bit first), which is opposite to most SPI/I²C implementations. This distinction appears in Exercise 7.6 of the textbook.'}
+   explain:'<strong>B is correct.</strong> One bit = 1/115200 ≈ 8.68 µs. Full frame = 10 bits × 8.68 µs ≈ 86.8 µs. UART transmits LSB first (least significant bit first), which is opposite to most SPI/I²C implementations. This distinction appears in Exercise 7.6 of the textbook.'},
+
+  // UNIT 7 — Interrupts Deep (Q31–Q33)
+  {id:'q31', unit:'u7', diff:'easy',
+   q:'Suppose "signal" is an InterruptIn variable. After executing <code>signal.rise(function1); signal.rise(function2);</code> — which function(s) will be called when a rising edge is detected?',
+   choices:['function1 only','function2 only','Both function1 and function2','Neither function — two registrations cancel each other'],
+   ans:1,
+   explain:'<strong>B — function2 only is correct.</strong> Each InterruptIn has a single callback slot per edge. Calling <code>.rise()</code> a second time <em>overwrites</em> the first registration. function1 is gone. Only function2 fires on a rising edge. This is a common gotcha — there is no "add listener" behavior; it is always "replace listener."'},
+
+  {id:'q32', unit:'u7', diff:'med',
+   q:'A global variable <code>flag</code> is modified inside an interrupt function and checked in the main loop. What keyword must be added to its declaration?',
+   choices:['<code>const</code>','<code>register</code>','<code>static</code>','<code>volatile</code>'],
+   ans:3,
+   explain:'<strong>D — volatile is correct.</strong> The compiler may optimize away repeated reads of a variable that "never changes" in a loop. <code>volatile</code> forces every access to go to actual RAM, preventing stale cached values. <code>const</code> makes it read-only. <code>register</code> stores it in a CPU register — unreachable by the ISR. <code>static</code> preserves scope but does not fix compiler caching.'},
+
+  {id:'q33', unit:'u7', diff:'med',
+   q:'An interrupt function contains <code>wait_us(1000000);</code>. What is the main implication of this?',
+   choices:['Compiler error: interrupt functions cannot call wait_us','Execution of other interrupt functions may be delayed until this ISR exits','The wait_us call is silently ignored inside an ISR','The mbed reboots automatically after 1 second'],
+   ans:1,
+   explain:'<strong>B is correct.</strong> ISRs block other interrupts while executing (or at minimum delay them). A 1-second wait inside an ISR means Ticker callbacks, serial interrupts, and other InterruptIn events are all stalled for that entire second. It is NOT a compiler or runtime error — it compiles and runs, but breaks real-time behavior.'},
+
+  {id:'q34', unit:'u7', diff:'easy',
+   q:'Which of the following is a valid interrupt function declaration?',
+   choices:['<code>int function1(int z)</code>','<code>void function1(int z)</code>','<code>void function1(void)</code>','<code>int function1(void)</code>'],
+   ans:2,
+   explain:'<strong>C — void function1(void) is correct.</strong> ISR callbacks must take no parameters (the hardware has no way to pass arguments) and return nothing (there is nowhere for a return value to go). Both <code>int</code> return types are wrong. The version with <code>int z</code> parameter is wrong.'},
+
+  // UNIT 8 — SPI Waveforms (Q35–Q37)
+  {id:'q35', unit:'u8', diff:'easy',
+   q:'A CS waveform is HIGH at idle and goes LOW during the SPI data transfer (while SCK is toggling). Based on this behavior, CS is:',
+   choices:['Active high — it is high at idle','Active low — it is low during the active/transfer period','Neither — CS is not related to data transfer','Active high — it goes high to end the transfer'],
+   ans:1,
+   explain:'<strong>B is correct.</strong> Active low means the signal is LOW when the device is selected/active. CS idles HIGH (inactive), goes LOW to select the device (active), and returns HIGH to deselect. The device is enabled during the LOW period — that is the definition of active low.'},
+
+  {id:'q36', unit:'u8', diff:'med',
+   q:'Looking at an SPI waveform: SCK idles LOW when CS is HIGH (device idle). During transfer, SDO data is sampled on the <em>falling</em> edge of SCK. What is the SPI mode?',
+   choices:['Mode 0 (CPOL=0, CPHA=0)','Mode 1 (CPOL=0, CPHA=1)','Mode 2 (CPOL=1, CPHA=0)','Mode 3 (CPOL=1, CPHA=1)'],
+   ans:1,
+   explain:'<strong>B — Mode 1 is correct.</strong> CPOL=0 because SCK idles LOW. CPHA=1 because data is sampled on the falling edge (the second edge after CS assertion when CPOL=0). Mode 0 would sample on the rising edge. This is the exact waveform shown in the SPI quiz.'},
+
+  {id:'q37', unit:'u8', diff:'med',
+   q:'The SPI class has no <code>read()</code> function. An mbed configured as SPI master needs to receive data from a slave. How is the received data accessed?',
+   choices:['The mbed cannot receive data when it generates the clock','Use SPISlave class instead — it has a read() function','The return value of write() contains the simultaneously received byte','Call display.read() after display.write() to retrieve the buffered data'],
+   ans:2,
+   explain:'<strong>C is correct.</strong> SPI is full duplex — every clock cycle exchanges one bit in each direction simultaneously. The mbed\'s <code>write()</code> function sends your byte AND returns whatever the slave sent back in the same transaction. There is no separate read() because transmission and reception are inseparable in SPI.'},
+
+  // UNIT 9 — I2C Deep (Q38–Q40)
+  {id:'q38', unit:'u9', diff:'easy',
+   q:'An I²C controller sends the 8-bit value <code>0b10011110</code> immediately after a START condition. What does this indicate?',
+   choices:['Read from device 0b1001111','Write to device 0b1001111','Read from device 0b0011110','Write to device 0b0011110'],
+   ans:1,
+   explain:'<strong>B is correct.</strong> The first byte after START = 7-bit address + R/W bit. Split 10011110: upper 7 bits = 1001111 (device address), bit 0 = 0 (write). So: the controller wants to <strong>write</strong> to device <strong>1001111</strong>. If bit 0 were 1 (i.e., 0b10011111), it would be a read.'},
+
+  {id:'q39', unit:'u9', diff:'med',
+   q:'An I²C controller intends to read exactly 2 bytes from a sensor. When should it send an ACK vs NACK?',
+   choices:['ACK after both bytes','NACK after both bytes','ACK after the first byte, NACK after the second','NACK after the first byte, ACK after the second'],
+   ans:2,
+   explain:'<strong>C is correct.</strong> During a read, the master sends ACK after each byte except the last. ACK = "I received it, send another." NACK after the last byte = "I\'m done, stop transmitting." For 2 bytes: ACK after byte 1 (keep sending), NACK after byte 2 (stop). In mbed code: <code>read(1)</code> = ACK, <code>read(0)</code> = NACK.'},
+
+  {id:'q40', unit:'u9', diff:'hard',
+   q:'An I²C object is declared as <code>I2C i2c(p9,p10);</code>. Device address is 0b1001000 (write=0x90, read=0x91). Which is a valid complete transaction to read one byte from register 0?',
+   choices:['<code>i2c.start(); i2c.write(0x91); i2c.write(0); x=i2c.read(0); i2c.stop();</code>','<code>i2c.start(); i2c.write(0x90); i2c.write(0); x=i2c.read(0); i2c.stop();</code>','<code>i2c.start(); i2c.write(0x90); i2c.write(0); i2c.start(); i2c.write(0x91); x=i2c.read(0); i2c.stop();</code>','<code>i2c.start(); i2c.write(0x90); i2c.write(0); i2c.start(); i2c.write(0x91); x=i2c.read(1); i2c.stop();</code>'],
+   ans:2,
+   explain:'<strong>C is correct.</strong> A complete read requires: (1) START + write address (0x90) + register number (0) — this is the write phase telling the slave which register. (2) Repeated START + read address (0x91, with R bit) + read(0) for NACK on the last byte + STOP. Answer B is missing the repeated START and uses the wrong address for the read phase. Answer D uses read(1) = ACK instead of NACK on the last byte — the slave would keep transmitting.'}
 ];
 
 // ── Render engine ──────────────────────────────────────────────────────────
@@ -1296,14 +1750,14 @@ function checkQ(qid, correct) {
 function updateScore() {
   const total = Object.keys(answered).length;
   const correct = Object.values(scores).filter(Boolean).length;
-  document.getElementById('sq-score').textContent = correct + '/' + 30;
-  document.getElementById('sq-fill').style.width = (total/30*100) + '%';
-  document.getElementById('sq-pct').textContent = Math.round(total/30*100) + '% answered · ' + correct + ' correct';
+  document.getElementById('sq-score').textContent = correct + '/40';
+  document.getElementById('sq-fill').style.width = (total/40*100) + '%';
+  document.getElementById('sq-pct').textContent = Math.round(total/40*100) + '% answered · ' + correct + ' correct';
 }
 
 // Init — render questions into each unit section and the all-questions section
 window.onload = () => {
-  const unitContainers = {u1:'u1-qs',u2:'u2-qs',u3:'u3-qs',u4:'u4-qs',u5:'u5-qs',u6:'u6-qs'};
+  const unitContainers = {u1:'u1-qs',u2:'u2-qs',u3:'u3-qs',u4:'u4-qs',u5:'u5-qs',u6:'u6-qs',u7:'u7-qs',u8:'u8-qs',u9:'u9-qs'};
   const allContainer = document.getElementById('all-qs');
   QUESTIONS.forEach(q => {
     const unitEl = document.getElementById(unitContainers[q.unit]);
@@ -1314,13 +1768,19 @@ window.onload = () => {
   document.querySelectorAll('[id^="btn-"][id$="_all"]').forEach(btn => {
     const qid = btn.id.replace('btn-','').replace('_all','');
     const q = QUESTIONS.find(x => x.id === qid);
-    btn.onclick = () => checkQ(q.id+'_all', q.ans);
+    if (q) btn.onclick = () => checkQ(q.id+'_all', q.ans);
   });
   document.querySelectorAll('[id^="ch-"][id*="_all"] .choice').forEach(c => {
     const m = c.id.match(/ch-q(\d+)_all-(\d+)/);
     if (m) c.onclick = () => pick('q'+m[1]+'_all', parseInt(m[2]));
   });
   updateProgress();
+  // Restore theme
+  if (localStorage.getItem('theme') === 'light') {
+    document.body.classList.add('light');
+    const lbl = document.getElementById('theme-label');
+    if (lbl) lbl.textContent = 'Dark mode';
+  }
 };
 
 // ── Navigation ──────────────────────────────────────────────────────────────
@@ -1336,13 +1796,19 @@ function show(id) {
 }
 
 function updateProgress() {
-  const sections = ['u1','u2','u3','u4','u5','u6','quiz'];
+  const sections = ['u1','u2','u3','u4','u5','u6','u7','u8','u9','quiz'];
   const cur = sections.findIndex(s => document.getElementById(s).classList.contains('active'));
   document.getElementById('pbar').style.width = ((cur+1)/sections.length*100) + '%';
 }
 
 function toggleSidebar() {
   document.getElementById('sidebar').classList.toggle('open');
+}
+
+function toggleTheme() {
+  const isLight = document.body.classList.toggle('light');
+  document.getElementById('theme-label').textContent = isLight ? 'Dark mode' : 'Light mode';
+  localStorage.setItem('theme', isLight ? 'light' : 'dark');
 }
 </script>
 </body>
